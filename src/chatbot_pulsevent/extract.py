@@ -6,7 +6,7 @@ import time
 
 
 
-class Extrac:
+class Extract:
     def __init__(self): 
         self.config = Config()
         self.api_key = self.config.OPENAGENDA_API_KEY
@@ -49,7 +49,7 @@ class Extrac:
         while True:
             for attempt in range(1, max_attempts + 1):
                 try:
-                    data = self.extrac_events(params=self.params)
+                    data = self.extract_events(params=self.params)
                     break
                 except (requests.Timeout, requests.ConnectionError,
                         requests.HTTPError) as exc:
@@ -99,7 +99,7 @@ class Extrac:
                 return data_conso
             request_number += 1
 
-    def extrac_events(self, params: dict = None) -> dict:
+    def extract_events(self, params: dict = None) -> dict:
         if params is None:
             params = {}
 
@@ -129,6 +129,6 @@ class Extrac:
 
 
 if __name__ == "__main__":
-    runner = Extrac()
+    runner = Extract()
     data = runner.process_batch()
     runner.write_json(data)
