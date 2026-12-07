@@ -280,8 +280,6 @@ def render(data):
                                               summaries[m]['median_ms']))
     judge = data.get('judge_model')
     out = ['# Évaluation — benchmark des modèles Mistral', '',
-           (f'> Rapport généré par `chatbot_pulsevent.benchmark` le {data["generated_at"][:16].replace("T", " ")}. '
-           'Ne pas modifier à la main : relancer `report` (l’analyse vient de `evaluation/analyse.md`).'), '',
            '## Protocole', '',
            (f'- **Pipeline testé :** le chatbot complet (LangChain : planner → retriever FAISS → rédaction), '
            f'budget de {data["budget_seconds"]:.0f} s par question, `min_score` {data["min_score"]}.'),
@@ -447,7 +445,10 @@ async def run(args):
     if not args.no_judge and probes[args.judge]['available']:
         judge_model = args.judge
         await judge_all(api_key, judge_model, records, questions, today.isoformat(), args.pace / 2, log)
-    stem = f'benchmark-{datetime.now():%Y%m%d-%H%M}'
+    stem, n = f'benchmark-{datetime.now():%Y%m%d}', 1
+    while (RESULTS_DIR / f'{stem}.json').exists():
+        n += 1
+        stem = f'benchmark-{datetime.now():%Y%m%d}-{n}'
     data = {'generated_at': datetime.now().isoformat(), 'today': today.isoformat(),
             'budget_seconds': args.budget, 'min_score': 0.35, 'corpus_count': len(store.documents),
             'questions': questions, 'probes': probes, 'judge_model': judge_model,

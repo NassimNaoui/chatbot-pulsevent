@@ -215,7 +215,7 @@
   },
   "judge_model": "ministral-14b-2512",
   "duration_s": 1647,
-  "file_stem": "benchmark-20261206-1339",
+  "file_stem": "benchmark-20261206",
   "records": [
     {
       "answer": "Voici trois concerts de jazz à Paris pour la semaine prochaine qui pourraient te plaire !\n\n1. **Christmas Jazz Night** – Mercredi 9 décembre, 20h00 au Bal Blomet (75015).\n\n2. **Laura Buenrostro – Latin Jazz** – Vendredi 11 décembre, 21h00 au Le Melville (75008).\n\n3. **Nouveaux Mondes par Le Quatuor Alma** – Vendredi 11 décembre, 20h00 au Pavillon de la Sirène (75014).\n\n*Note : Le concert du 10 décembre (19h00) est un jazz classique, pas du free jazz, donc il ne correspond pas à ta demande de jazz plus moderne. Je n’ai pas trouvé de fiche précisant les tarifs pour ces événements.*",
