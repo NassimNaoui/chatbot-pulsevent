@@ -15,3 +15,6 @@ wheels/
 *.json
 *.pkl
 *.faiss
+
+# Jeu de référence et résultats du benchmark
+!evaluation/**/*.json

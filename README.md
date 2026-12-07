@@ -1,12 +1,12 @@
 # Pulsevent — chatbot RAG sur les événements OpenAgenda
 
-Pulsevent permet de rechercher des événements en Île-de-France en français, puis de préciser sa demande au fil de la conversation. Il associe un corpus extrait d’OpenAgenda, des embeddings Mistral, un index FAISS local et un modèle Mistral chargé d’interpréter la demande et de rédiger la réponse.
+Pulsevent permet de rechercher des événements en Île-de-France en français, puis de préciser sa demande au fil de la conversation. Il associe un corpus extrait d’OpenAgenda, des embeddings Mistral, un index FAISS local et un modèle Mistral chargé d’interpréter la demande et de rédiger la réponse. Les appels aux modèles, les prompts, le retriever et les chaînes sont construits avec **LangChain** (`langchain-core`, `langchain-mistralai`).
 
-Le modèle de génération retenu est **Ministral 14B (`ministral-14b-2512`)**. Les embeddings utilisent un modèle distinct : **`mistral-embed`**.
+Le modèle de génération retenu est **Ministral 14B (`ministral-14b-2512`)**. Les embeddings utilisent un modèle distinct : **`mistral-embed`**. Le choix du modèle est étayé par un benchmark sur dix questions de référence : voir [EVALUATION.md](EVALUATION.md).
 
 L’objectif est une réponse pertinente en moins de 10 secondes. Le programme applique un budget de 9 secondes aux appels d’une question, avec un repli si nécessaire. Il ne garantit pas ce délai pour une réponse complète, notamment lorsque l’API est lente ou limitée par un quota.
 
-> Cette documentation décrit les scripts du 26 novembre 2026. Le catalogue est un instantané local, pas une recherche en direct sur OpenAgenda. Les sorties et les temps de réponse du modèle 14B restent à évaluer avec des appels réels.
+> Cette documentation décrit les scripts du 6 décembre 2026. Le catalogue est un instantané local, pas une recherche en direct sur OpenAgenda.
 
 ## Sommaire
 
@@ -20,6 +20,7 @@ L’objectif est une réponse pertinente en moins de 10 secondes. Le programme a
 - [Construire et reconstruire](#construire-et-reconstruire)
 - [Dialoguer avec le chatbot](#dialoguer-avec-le-chatbot)
 - [Tests et évaluation](#tests-et-évaluation)
+- [Benchmark des modèles Mistral](#benchmark-des-modèles-mistral)
 - [Diagnostic](#diagnostic)
 - [Bonnes pratiques de maintenance](#bonnes-pratiques-de-maintenance)
 - [Références](#références)
@@ -37,7 +38,7 @@ mkdir -p data/raw data/processed
 
 `uv sync --locked` installe l’environnement à partir du projet et vérifie la cohérence du fichier de verrouillage. Si le verrouillage doit être mis à jour après une modification volontaire des dépendances, lancer `uv sync`, puis versionner `pyproject.toml` et `uv.lock` ensemble.
 
-Le projet utilise `requests`, `python-dotenv`, `pandas`, `numpy`, `tqdm`, `mistralai`, `faiss-cpu` et `httpx`. Conserver les versions compatibles définies dans le dépôt : `transform.py` utilise le SDK Mistral, tandis que `rag.py` appelle l’API REST avec `httpx`. Les versions exactes de `pyproject.toml` et `uv.lock` ne sont pas reproduites dans ce guide. Les tests précédents ont été exécutés sous Python 3.12 ; vérifier la compatibilité de l’environnement réellement installé, en particulier celle de FAISS et du SDK Mistral.
+Le projet requiert **Python 3.11 ou plus** (`.python-version` : 3.12) et utilise `langchain-core`, `langchain-mistralai`, `faiss-cpu`, `pandas`, `numpy`, `requests`, `httpx`, `python-dotenv` et `tqdm`. `transform.py` (vectorisation du corpus) et `rag.py` (questions, génération) passent tous deux par LangChain (`MistralAIEmbeddings`, `ChatMistralAI`). Les versions exactes sont fixées par `uv.lock`.
 
 ### 2. Configurer les clés et le modèle
 
@@ -78,10 +79,15 @@ La construction de l’index est locale et ne consomme pas de tokens Mistral.
 |---|---|
 | `src/chatbot_pulsevent/config.py` | Charge les variables d’environnement et définit les chemins de données |
 | `src/chatbot_pulsevent/extract.py` | Interroge OpenAgenda, parcourt les pages et sauvegarde le corpus brut |
-| `src/chatbot_pulsevent/transform.py` | Aplatit les événements, prépare le texte et calcule les embeddings |
+| `src/chatbot_pulsevent/transform.py` | Aplatit les événements, prépare le texte et calcule les embeddings (`MistralAIEmbeddings`) |
 | `src/chatbot_pulsevent/vectorstore.py` | Construit, sauvegarde, recharge et interroge FAISS ; applique les filtres |
-| `src/chatbot_pulsevent/rag.py` | Client Mistral, interprétation conversationnelle, recherche et rédaction |
+| `src/chatbot_pulsevent/rag.py` | Couche LangChain : modèles Mistral, prompts, chaînes LCEL, retriever FAISS, suivi des tokens |
 | `src/chatbot_pulsevent/orchestrator.py` | Coordonne les étapes, l’historique, les délais et les commandes CLI |
+| `src/chatbot_pulsevent/explorer.py` | Affichage des sources et mode debug du chatbot (`/sources`, `/source`, `/debug`) |
+| `src/chatbot_pulsevent/benchmark.py` | Benchmark des modèles Mistral et génération d’`EVALUATION.md` |
+| `evaluation/questions.json` | Les dix questions de référence et le comportement attendu |
+| `evaluation/results/` | Résultats bruts des benchmarks (JSON, CSV) |
+| `EVALUATION.md` | Rapport d’évaluation des modèles |
 | `data/raw/openAgendaData.json` | Corpus brut utilisé par la transformation et l’enrichissement de l’index |
 | `data/processed/dataframe_with_vectors.pkl` | DataFrame contenant métadonnées, texte enrichi et embeddings |
 | `data/processed/faiss/` | Index et documents persistants |
@@ -209,6 +215,19 @@ Les recherches thématiques classent tous les vecteurs puis retiennent ceux qui 
 
 RAG signifie *Retrieval-Augmented Generation* : les fiches retrouvées dans le corpus servent de contexte au modèle pour répondre.
 
+### Briques LangChain
+
+| Brique | Rôle dans Pulsevent |
+|---|---|
+| `ChatMistralAI` | Modèle de génération, lié au mode JSON (`.bind(response_format=…)`) et à une nouvelle tentative sur HTTP 429 (`.with_retry`) |
+| `MistralAIEmbeddings` | `mistral-embed`, pour le corpus (`transform.py`) comme pour les questions |
+| `ChatPromptTemplate` + `MessagesPlaceholder` | Prompts système du planner et de la rédaction, historique de conversation |
+| Chaînes LCEL | `prompt | llm | message_text | Plan.parse` (planner) et `prompt | llm | message_text | parse_object` (rédaction) |
+| `EventRetriever` (`BaseRetriever`) | Interroge FAISS avec les filtres ville/département/dates ; renvoie des `Document` avec leur score |
+| `UsageTracker` (callback) | Compte les appels LLM et les tokens de chaque question (mode debug, benchmark) |
+
+L’orchestration (budget de 9 s, validation des plans, revalidation des dates, replis) reste en Python : ces règles métier sont testées indépendamment du fournisseur de modèle. Les modèles sont injectables, ce qui permet aux tests d’utiliser des modèles factices LangChain.
+
 1. **Interpréter :** Mistral reçoit le message, les quatre derniers échanges, l’état de recherche et les références des événements précédemment présentés.
 2. **Choisir une action :** conversation (`chat`), clarification (`clarify`), recherche (`search`) ou détail sur une fiche déjà présentée (`details`).
 3. **Valider :** Python valide le plan structuré et calcule les dates courantes en `Europe/Paris`. Ville, département et séances sont vérifiés sur les documents.
@@ -289,8 +308,29 @@ Les dates fixes ci-dessus sont des exemples à adapter. Les options `--city`, `-
 | Interroger un résultat | « Le deuxième événement est-il gratuit ? » |
 | Changer de lieu | « Finalement, cherche à Versailles plutôt qu’à Meaux. » |
 | Retirer une contrainte | « N’importe où en Île-de-France. » ou « Peu importe la date. » |
+| Voir toutes les fiches retrouvées | `/sources` |
+| Lire une fiche en entier | `/source 2` ou `/source E8585` |
+| Activer/désactiver le mode debug | `/debug` |
+| Aide | `/aide` |
 | Repartir de zéro | `/reset` ou « nouvelle conversation » |
 | Quitter | `exit` ou `quit` |
+
+### Sources et mode debug
+
+Chaque réponse est suivie des **fiches citées** : titre, lieu, séances retenues, identifiant de fiche et score de similarité.
+
+```text
+Sources :
+  [1] Christmas jazz night au Bal Blomet — LE BAL BLOMET, Paris — 2026-12-09  (fiche E8528, score 0.78)
+```
+
+Pour comprendre une réponse, explorer ce que le RAG a retrouvé :
+
+- `/sources` liste **toutes les fiches candidates** transmises au modèle, citées (✔) ou écartées (·), avec leur score et le mode de recherche (similarité FAISS ou tri par date) ;
+- `/source <n>` ou `/source <ID>` affiche une fiche complète : adresse, séances, score, et texte indexé intégral (le modèle n’en reçoit que les 1 800 premiers caractères) ;
+- `/debug` (ou l’option `--debug`) ajoute après chaque réponse le plan interprété (action, thème, lieu, période), les filtres appliqués, le nombre de fiches éligibles, le temps de chaque étape, le nombre d’appels LLM et les tokens consommés.
+
+Avec `ask --debug`, les fiches candidates sont affichées intégralement sous la réponse. `--json` renvoie la même information sous forme structurée (`sources`, `retrieved`, `diagnostics`).
 
 ### Conseils pour des réponses utiles
 
@@ -323,18 +363,32 @@ Le filtrage par ville est une correspondance normalisée du nom, sans calcul de 
 Les tests sont placés dans `tests/` à la racine.
 
 ```bash
-# Suite d’extraction fournie : 9 tests sans réseau ni clé réelle.
-uv run python -m unittest discover -s tests -p test_extract.py -v
-
-# Suite conversationnelle fournie, si installée : 26 tests avec API simulée.
-PYTHONPATH=src uv run python -m unittest discover -s tests -p test_rag.py -v
+# Toutes les suites : 20 tests, sans réseau ni clé réelle.
+PYTHONPATH=src uv run python -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
-La suite d’extraction vérifie notamment les paramètres géographiques/temporels envoyés, leur conservation pendant la pagination, les réponses invalides, les erreurs et la sauvegarde. Elle ne prouve pas que le serveur OpenAgenda applique correctement les filtres.
+- `test_extract.py` (9 tests) vérifie les paramètres géographiques/temporels envoyés à OpenAgenda, leur conservation pendant la pagination, les réponses invalides, les erreurs et la sauvegarde. Elle ne prouve pas que le serveur OpenAgenda applique correctement les filtres.
+- `test_rag.py` (11 tests) utilise un index FAISS réel avec des modèles LangChain factices (`GenericFakeChatModel`, `DeterministicFakeEmbedding`) : hors-sujet sans sources, recherche avec sources citées et candidates, filtrage des dates, JSON invalide, génération tronquée, retriever LangChain, affichage des sources et du mode debug. Elle ne mesure pas la compréhension d’un vrai modèle.
 
-La suite conversationnelle utilise FAISS réel et Mistral simulé. Elle vérifie le traitement des dates, de l’historique, des références et des erreurs ; elle ne mesure pas la compréhension du modèle 14B en conditions réelles.
+## Benchmark des modèles Mistral
 
-Pour évaluer le chatbot, constituer un petit jeu de questions comprenant recherches sportives/culturelles, dates relatives, relances, absence de résultat, gratuité inconnue et changements de sujet. Vérifier manuellement les titres, villes et séances. Mesurer en session chaude la latence médiane et le p95, le taux de réponses correctes, les replis et les erreurs API. Ne pas compter un message de timeout rapide comme une réponse pertinente réussie.
+`benchmark.py` pose **dix questions de référence** (`evaluation/questions.json`) à chaque modèle, avec le pipeline réel : recherches ciblées, département, période explicite, recherche sans thème, clarification, relance sur un résultat et **une question hors sujet** (recette de cuisine). La date de référence est fixe pour rendre les périodes relatives reproductibles.
+
+Chaque réponse est notée automatiquement (action choisie, filtres lieu/dates, pertinence thématique des sources), puis par un juge LLM (pertinence et fidélité aux sources, de 1 à 5). Le rapport [EVALUATION.md](EVALUATION.md) présente la synthèse par modèle, le détail par question, les réponses complètes avec leurs sources et l’analyse.
+
+```bash
+# Tous les modèles (ceux inaccessibles avec la clé sont signalés et ignorés)
+PYTHONPATH=src uv run python -m chatbot_pulsevent.benchmark run
+
+# Quelques modèles ou questions, sans juge, avec un quota plus large
+PYTHONPATH=src uv run python -m chatbot_pulsevent.benchmark run \
+  --models ministral-8b-2512 ministral-14b-2512 --only Q1 Q9 --no-judge --pace 5
+
+# Régénérer EVALUATION.md (l’analyse rédigée vient de evaluation/analyse.md)
+PYTHONPATH=src uv run python -m chatbot_pulsevent.benchmark report evaluation/results/<fichier>.json
+```
+
+Avec l’offre gratuite, chaque modèle Ministral est limité à **2 requêtes par minute** (60 pour `mistral-embed`) et `mistral-small`/`mistral-medium` ne sont pas accessibles. Le script espace donc les tours d’un même modèle de 62 s (`--pace`) et fait tourner les modèles en parallèle : compter une trentaine de minutes, juge compris.
 
 ## Diagnostic
 
@@ -343,7 +397,7 @@ uv run python -m src.chatbot_pulsevent.orchestrator chat --debug
 uv run python -m src.chatbot_pulsevent.orchestrator ask "Quels événements cette semaine à Meaux ?" --json
 ```
 
-Les résultats structurés contiennent `answer`, `sources`, `elapsed_ms`, `status`, `filters` et `diagnostics`. Le mode debug affiche notamment la date du jour, les filtres réellement appliqués, l’étape (`interpretation`, `retrieval`, `generation`), les candidats et les erreurs éventuelles.
+Les résultats structurés contiennent `answer`, `sources` (fiches citées), `retrieved` (toutes les fiches candidates, avec leur score), `elapsed_ms`, `status`, `filters` et `diagnostics` (plan, étape, temps par étape, appels LLM et tokens, erreurs). Le mode debug les présente de façon lisible ; voir [Sources et mode debug](#sources-et-mode-debug).
 
 | Symptôme | Vérification / action |
 |---|---|
@@ -354,7 +408,7 @@ Les résultats structurés contiennent `answer`, `sources`, `elapsed_ms`, `statu
 | `model_error` | Lire le code de validation : JSON, champs, date ou référence inconnue ; conserver un exemple reproductible |
 | `timeout` | Consulter l’étape en échec ; le budget de 9 secondes a été consommé |
 | HTTP 401 / 403 | Vérifier clé, organisation, accès au modèle ou permissions OpenAgenda |
-| HTTP 429 | Quota ou débit limité. Un seul nouvel essai automatique (après `Retry-After`, 3 s max, dans le budget de 9 s) ; au-delà, éviter les rafales et consulter les limites du compte |
+| HTTP 429 | Quota ou débit limité (offre gratuite : 2 requêtes/min par modèle Ministral, soit environ une question par minute). Un seul nouvel essai automatique après 1 à 3 s, dans le budget de 9 s ; au-delà, espacer les questions ou passer à une offre supérieure |
 | HTTP 402, notamment `billing_no_api_budget_configured` | Lire `api_message` et vérifier l’accès/budget API de l’organisation ; ne pas en déduire automatiquement un quota mensuel épuisé |
 
 Le message générique « Je n’arrive pas à joindre mon service » peut aussi désigner un refus HTTP de facturation : lire le statut et le détail plutôt que conclure à une panne réseau. L’`api_message` brut est présent dans le diagnostic actuel ; vérifier son contenu avant de partager des logs.
@@ -368,7 +422,7 @@ Le message générique « Je n’arrive pas à joindre mon service » peut aussi
 | Recherche thématique | 2 générations + 1 embedding, sauf cache |
 | Question sur une fiche déjà présentée | 2 générations, sans nouvel embedding |
 
-Le budget de 9 secondes est partagé entre les étapes ; il n’y a pas de retry automatique dans le chatbot. Des fiches déjà retrouvées peuvent être affichées en repli, en précisant que leur pertinence n’a pas été finalisée. Le coût réel dépend des tokens, du modèle et de l’offre API ; aucun tarif ni accès gratuit permanent n’est garanti ici.
+Le budget de 9 secondes est partagé entre les étapes ; seul un HTTP 429 déclenche un nouvel essai. Des fiches déjà retrouvées peuvent être affichées en repli, en précisant que leur pertinence n’a pas été finalisée. Le coût réel dépend des tokens, du modèle et de l’offre API ; aucun tarif ni accès gratuit permanent n’est garanti ici.
 
 `elapsed_ms` couvre l’appel `ask`, y compris une éventuelle attente dans la session, mais pas le démarrage Python ni le chargement initial de l’index. Les opérations locales synchrones ne sont pas préemptées comme les appels réseau. Préférer `chat` pour les mesures en session chaude.
 
@@ -393,5 +447,7 @@ Les comportements propres au projet sont décrits à partir des scripts. Pour le
 - [Mistral — Ministral 14B](https://docs.mistral.ai/models/ministral-3-14b).
 - [Mistral — API embeddings](https://docs.mistral.ai/api/endpoint/embeddings).
 - [Mistral — mode JSON](https://docs.mistral.ai/inference/conversations/structured-output/json-mode).
+- [LangChain — intégration Mistral AI](https://docs.langchain.com/oss/python/integrations/providers/mistralai).
+- [LangChain — retrievers](https://docs.langchain.com/oss/python/integrations/retrievers).
 - [FAISS — métriques et similarité cosinus](https://github.com/facebookresearch/faiss/wiki/MetricType-and-distances).
 - [uv — synchronisation et verrouillage des dépendances](https://docs.astral.sh/uv/concepts/projects/sync/).

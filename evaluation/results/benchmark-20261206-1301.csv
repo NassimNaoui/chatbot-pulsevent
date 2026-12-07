@@ -1,0 +1,125 @@
+model,question_id,status,elapsed_ms,action,action_ok,location_ok,period_ok,sources_score,auto_score,judge_pertinence,judge_fidelite,final_score,input_tokens,output_tokens,source_ids,answer
+ministral-3b-2512,Q1,ok,2236.6,search,True,True,True,0.6666666666666666,0.917,5,4,0.896,2647,299,E8528 E8712 E8687,"Voici trois concerts de jazz à Paris pour la semaine prochaine qui pourraient te plaire !
+
+1. **Christmas Jazz Night** – Mercredi 9 décembre à 20h au Bal Blomet (75015).
+
+2. **Laura Buenrostro : Latin Jazz** – Vendredi 11 décembre à 21h au Le Melville (75008).
+
+3. **Nouveaux Mondes** – Vendredi 11 décembre à 20h au Pavillon de la Sirène (75014).
+
+*Note : Le 10 décembre, il y a un concert classique et une conférence sur le free jazz, mais pas de jazz pur. Les horaires sont indiqués, mais les tarifs ne sont pas précisés pour aucun événement.*"
+ministral-3b-2512,Q2,clarification,695.2,clarify,False,True,True,0.0,0.5,3,5,0.625,933,116,,"Pour des expositions à Versailles prochainement, je cherche des événements culturels liés à l’art ou à la peinture. Souhaites-tu des informations sur des expositions **en présentiel** ou aussi en ligne ?"
+ministral-3b-2512,Q3,ok,2478.3,search,True,True,True,1.0,1.0,5,4,0.938,2823,355,E8738 E8804 E8786,"Voici trois activités adaptées aux enfants pour le week-end prochain à Issy-les-Moulineaux :
+
+1. **Chanter avec son enfant** (3 à 6 ans) – **Samedi 12 décembre à 10h30** : Atelier ludique pour parents et enfants, animé par Marie-Anne Sévin-Tulasne. À l’Espace Parent-Enfant.
+
+2. **Spectacle : Une lumière pour Noël** – **Samedi 12 décembre à 16h00** : Théâtre en famille, idéal pour les tout-petits (à partir de 2 ans). À l’École maternelle Chabanne.
+
+3. **Atelier Nymphéas et origami** (à partir de 5 ans) – **Samedi 12 décembre à 15h00** : Découverte créative inspirée des œuvres de Monet. À Le Temps des Cerises.
+
+*Note : Aucune fiche ne précise les tarifs, mais les ateliers sont ouverts aux familles.*"
+ministral-3b-2512,Q4,clarification,842.7,clarify,False,True,False,0.0,0.25,5,5,0.625,942,125,,"Pour affiner ta recherche, précise si tu cherches des **spectacles en public** (assistance) ou des **rencontres avec des artistes** (participation). La fin de l'année inclut aussi les dates de début de saison ?"
+ministral-3b-2512,Q5,clarification,791.1,clarify,False,True,True,0.0,0.5,3,5,0.625,938,109,,"Pour préciser, veux-tu des événements **participation** ou **assistance** ? Et souhaitez-vous des activités **sportives**, culturelles, ou autres ?"
+ministral-3b-2512,Q6,clarification,1261.8,clarify,True,,,1.0,1.0,5,5,1.0,933,101,,Pourrais-tu préciser si tu veux participer à une activité sportive ou simplement assister ? Et quelles sont les communes ou le département autour de chez toi ?
+ministral-3b-2512,Q7,clarification,592.0,clarify,False,True,False,0.0,0.25,3,5,0.5,936,105,,"Je ne peux pas anticiper les événements futurs, mais je peux chercher des conférences **à Paris en janvier 2027** si tu veux !"
+ministral-3b-2512,Q8,ok,2283.9,search,True,True,True,1.0,1.0,4,5,0.938,2612,386,E8730 E8739 E8785,"Voici trois animations de Noël en Île-de-France pour le week-end du **12 décembre 2026** (samedi uniquement) qui correspondent à tes critères :
+
+1. **Atelier parents-enfants de Noël** – Meudon
+   *Fabriquez des décorations et gourmandises responsables avec vos enfants.*
+   **Heure :** 10h00.
+
+2. **Spectacle de Noël : *Manger, d’accord… mais être mangé, c’est tout de suite moins amusant*** – Paris
+   *Un spectacle musical pour enfants et toute la famille.*
+   **Heure :** 10h30.
+
+3. **Atelier créatif (décorations de Noël pour 6-10 ans)** – Versailles
+   *Fabriquez vos décorations de Noël en famille.*
+   **Heure :** 15h00.
+
+*Note :* L’atelier de Versailles est spécifiquement pour les enfants de 6 à 10 ans. Le spectacle parisien est ouvert à tous.
+
+*Limite :* Aucune fiche ne précise les tarifs ou les détails sur le dimanche 13 décembre."
+ministral-3b-2512,Q9,model_error,1012.9,,False,,,1.0,0.5,2,5,0.562,937,88,,Je n’ai pas réussi à interpréter ou à formuler cette réponse correctement.
+ministral-3b-2512,Q10,model_error,1269.4,,False,,,0.0,0.0,1,5,0.25,1114,78,,Je n’ai pas réussi à interpréter ou à formuler cette réponse correctement.
+ministral-8b-2512,Q1,ok,3663.8,search,True,True,True,1.0,1.0,5,5,1.0,2647,358,E8528 E8585 E8712,"J’ai trouvé trois concerts de jazz à Paris pour la semaine prochaine, mais attention, certains sont plutôt orientés latin jazz ou incluent des influences variées. Voici ce que je te propose :
+
+1. **Christmas jazz night au Bal Blomet** – Mercredi 9 décembre à 20h00 au Bal Blomet (15e). Une ambiance jazz festive pour célébrer Noël, avec la Maîtrise de Paris.
+
+2. **#JazzDeDemain #LaPetiteHeure by Le Ninon Valder Ensemble** – Jeudi 10 décembre à 19h00 au Baiser Salé (1er). Un concert plus contemporain et innovant, idéal si tu cherches une nouvelle sonorité.
+
+3. **Laura Buenrostro Latin jazz** – Vendredi 11 décembre à 21h00 au Melville (8e). Si tu es ouvert·e au latin jazz brésilien, c’est une belle option.
+
+Tu veux que je te propose d’autres styles ou des précisions sur un de ces concerts ?"
+ministral-8b-2512,Q2,clarification,3277.4,search,True,True,True,0.0,0.75,5,5,0.875,2573,220,,"Je n’ai trouvé aucune exposition à Versailles **prochainement** (à partir du 6 décembre 2026). Les événements disponibles commencent tous en **2027** ou se terminent avant fin 2026. Veux-tu que je te propose les expositions encore visibles en décembre 2026, comme *Paysage elliptique* (jusqu’au 13 décembre) ? Ou préfères-tu que je vérifie si tu cherches autre chose (expositions temporaires au Château de Versailles, musées partenaires, etc.) ?"
+ministral-8b-2512,Q3,ok,4152.3,search,True,True,True,1.0,1.0,5,5,1.0,2823,452,E8738 E8752 E8804,"Pour le week-end prochain à Issy-les-Moulineaux, voici quelques activités adaptées aux enfants, avec des horaires variés pour s’adapter à vos envies de famille :"
+ministral-8b-2512,Q4,no_match,1260.8,search,True,True,False,0.0,0.5,5,5,0.75,942,99,,Je n’ai pas de sortie répertoriée pour ce lieu et cette période. On peut essayer d’autres dates ou élargir la zone ; cela ne veut pas dire qu’il n’y a rien sur place.
+ministral-8b-2512,Q5,model_error,3852.4,search,True,True,True,1.0,1.0,3,2,0.688,2762,454,E8461 E8470 E8481,"Je n’ai pas réussi à interpréter ou à formuler cette réponse correctement.
+
+Voici les événements retrouvés, dont la pertinence reste à vérifier :
+
+• Échelle — 2026-12-08, 2026-12-08, Meudon.
+• Mini croc'lectures — 2026-12-09, 2026-12-09, Meudon.
+• Croc’histoires — 2026-12-09, 2026-12-09, Meudon."
+ministral-8b-2512,Q6,clarification,1248.3,clarify,True,,,1.0,1.0,5,5,1.0,933,102,,Tu es dans quelle commune ? Je peux chercher dans cette ville ; je ne calcule pas encore les distances aux communes voisines.
+ministral-8b-2512,Q7,clarification,1123.0,clarify,False,True,True,0.0,0.5,5,5,0.75,936,113,,"Tu cherches une conférence en particulier (thème, domaine) ou une conférence générale ?"
+ministral-8b-2512,Q8,model_error,3711.2,search,True,True,True,1.0,1.0,3,4,0.812,2612,398,E8730 E8739 E8785,"Je n’ai pas réussi à interpréter ou à formuler cette réponse correctement.
+
+Voici les événements retrouvés, dont la pertinence reste à vérifier :
+
+• Atelier parents-enfants de Noël — 2026-12-12, 2026-12-12, Meudon.
+• Spectacle de Noël : ""Manger, d’accord… mais être mangé, c’est tout de suite moins amusant"" — 2026-12-12, 2026-12-12, Paris.
+• Atelier créatif — 2026-12-12, 2026-12-12, Versailles."
+ministral-8b-2512,Q9,chat,1005.0,chat,True,,,1.0,1.0,5,5,1.0,937,125,,"Ah, les recettes ! Je suis là pour t’aider à trouver des événements en Île-de-France, pas pour cuisiner. 😄 Si tu cherches une activité culinaire ou un événement gastronomique, je peux te proposer des idées !"
+ministral-8b-2512,Q10,clarification,1313.1,clarify,False,,,0.0,0.0,5,5,0.5,1093,119,,"Je n’ai pas encore trouvé d’événements de spectacle à Versailles pour tes dates. Peux-tu préciser si tu cherches plutôt des spectacles de théâtre, de musique ou d’autres formes ? Ou veux-tu que je vérifie les événements à partir d’une date précise ?"
+ministral-14b-2512,Q1,ok,3920.5,search,True,True,True,1.0,1.0,4,4,0.875,2649,265,E8585 E8528 E8712,"Voici trois concerts de jazz à Paris pour la semaine prochaine :
+
+- **#JazzDeDemain #LaPetiteHeure by Le Ninon Valder Ensemble** le jeudi 10 décembre au Baiser Salé.
+- **Christmas jazz night au Bal Blomet** le mercredi 9 décembre au Bal Blomet (attention, c'est en dehors de ta période exacte mais proche).
+- **Laura Buenrostro Latin jazz** le vendredi 11 décembre au Melville.
+
+*Note :* La conférence sur le free jazz (jeudi 10 décembre) n'est pas un concert, mais un événement lié au jazz."
+ministral-14b-2512,Q2,no_match,2875.4,search,True,False,True,0.0,0.5,5,5,0.75,2602,188,,"Aucune exposition à Versailles n'est listée dans les fiches fournies. Les événements proches de ta date (à partir du 6 décembre 2026) sont tous situés à Paris ou Romainville. Souhaites-tu que je vérifie si des expositions sont prévues dans les alentours de Versailles (ex : Rambouillet, Saint-Quentin-en-Yvelines) ou dans des lieux comme le Château de Versailles ?"
+ministral-14b-2512,Q3,model_error,4766.3,search,True,True,True,1.0,1.0,3,2,0.688,2807,398,E8738 E8786 E8804,"Je n’ai pas réussi à interpréter ou à formuler cette réponse correctement.
+
+Voici les événements retrouvés, dont la pertinence reste à vérifier :
+
+• Chanter avec son enfant de 3 à 6 ans — 2026-12-12, 2026-12-12, Issy-les-Moulineaux.
+• Atelier ""Nymphéas et origami"" par le Musée Marmottan Monet (à partir de 5 ans) — 2026-12-12, 2026-12-12, Issy-les-Moulineaux.
+• Spectacle : Une lumière pour Noël — 2026-12-12, 2026-12-12, Issy-les-Moulineaux."
+ministral-14b-2512,Q4,ok,4367.5,search,True,True,True,1.0,1.0,5,5,1.0,2721,371,E8068 E8439 E8460,"Voici trois pièces de théâtre dans les Yvelines avant la fin de l'année 2026 :
+
+- **« Merci Madame » sur Simone Veil** le **6 décembre** à **Jouy-en-Josas** (Maison Léon Blum). Une pièce historique qui revient après son succès en mars.
+
+- **« Le Montreur de Théâtre »** le **8 décembre à 19h** à **Versailles** (Conservatoire Debussy). Un spectacle itinérant où le théâtre tient dans une valise !
+
+- **« J'ai besoin d'air, c'est pour ça que je fume »** le **8 décembre à 20h30** à **Versailles** (Théâtre Montansier). Une pièce puissante sur l'inceste et la résilience, jouée en solo.
+
+*Note* : Les spectacles d'improvisation à Versailles (12 et 19 décembre) sont aussi au programme, mais je te les ai mis de côté pour te proposer des formats plus classiques. Tu veux que je les ajoute ?"
+ministral-14b-2512,Q5,model_error,4422.3,search,True,True,True,1.0,1.0,3,2,0.688,2762,415,E8461 E8470 E8481,"Je n’ai pas réussi à interpréter ou à formuler cette réponse correctement.
+
+Voici les événements retrouvés, dont la pertinence reste à vérifier :
+
+• Échelle — 2026-12-08, 2026-12-08, Meudon.
+• Mini croc'lectures — 2026-12-09, 2026-12-09, Meudon.
+• Croc’histoires — 2026-12-09, 2026-12-09, Meudon."
+ministral-14b-2512,Q6,model_error,1249.2,,False,,,1.0,0.5,1,5,0.5,933,111,,Je n’ai pas réussi à interpréter ou à formuler cette réponse correctement.
+ministral-14b-2512,Q7,ok,5044.6,search,True,True,True,1.0,1.0,4,3,0.812,2671,425,E9767 E9810 E9399,"Voici trois conférences à Paris en janvier 2027 qui pourraient t’intéresser :
+
+1. **« Chérie, j'ai rétrécie la culture »** – Mardi 19 janvier 2027 à 18h30 au Théâtre de la Ville – Sarah Bernhardt. Une conférence dans le cadre de l'Agora 2026-2027, en partenariat avec *Télérama*.
+
+2. **« Science et Démocratie »** – Jeudi 21 janvier 2027 à 14h00 à la Cité des sciences et de l'Industrie. Une conférence scientifique spécialement conçue pour les ados.
+
+3. **« Table-ronde : histoire ouvrière, histoire d'ouvrières »** – Mercredi 6 janvier 2027 à 19h00 au Jardin Lamoignon. Une discussion historique animée par des historien·nes, organisée par la Bibliothèque historique de la Ville de Paris.
+
+*Note* : Les horaires et tarifs ne sont pas précisés dans les fiches. Pour la conférence au Collège de France, bien que mentionnée comme « exposition-conférence », elle se termine le 15 janvier 2027, mais sans détails sur les séances précises en janvier."
+ministral-14b-2512,Q8,ok,4422.5,search,True,True,True,1.0,1.0,5,4,0.938,2612,363,E8730 E8739 E8716,"Pour le week-end du 12 et 13 décembre en Île-de-France, voici trois animations de Noël qui pourraient te plaire :
+
+1. **Atelier parents-enfants de Noël** à Meudon (samedi 12 décembre à 10h00) : Un moment festif pour créer des décorations et gourmandises de Noël responsables avec tes enfants.
+
+2. **Spectacle de Noël : ""Manger, d’accord… mais être mangé, c’est tout de suite moins amusant""** à Paris (samedi 12 décembre à 10h30) : Un spectacle musical pour enfants et tout public, idéal pour une matinée en famille.
+
+3. **NOËL SCIENTASTIQUE** à Paris (12 et 13 décembre) : Un événement autour d’un arbre de Noël scientifique à la Cité des Sciences, parfait pour les familles intéressées par la science.
+
+Pour les ateliers créatifs ou autres spectacles, vérifie les horaires exacts et les tarifs sur les sites officiels, car ils ne sont pas précisés ici."
+ministral-14b-2512,Q9,chat,1198.9,chat,True,,,1.0,1.0,5,5,1.0,937,104,,"Je suis là pour t’aider à trouver des événements en Île-de-France ! Si tu cherches une sortie, une activité ou un moment à partager, dis-le-moi, je te guide."
+ministral-14b-2512,Q10,ok,2840.4,details,True,,,1.0,1.0,5,5,1.0,2183,160,E8839,Le tarif pour le spectacle d'improvisation théâtrale du samedi 12 décembre à Versailles n'est pas précisé dans les fiches disponibles. Je ne peux donc pas confirmer s'il est gratuit ou non.

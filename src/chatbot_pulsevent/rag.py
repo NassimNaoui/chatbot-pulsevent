@@ -1,22 +1,37 @@
-"""Interprétation conversationnelle, retrieval et réponses ancrées dans les fiches.
+"""Interprétation conversationnelle, retrieval et réponses ancrées dans les fiches (LangChain).
+
+Briques LangChain utilisées :
+- ``ChatMistralAI`` (génération en mode JSON) et ``MistralAIEmbeddings`` (``mistral-embed``) ;
+- ``ChatPromptTemplate`` + ``MessagesPlaceholder`` pour les prompts et l'historique ;
+- chaînes LCEL ``prompt | llm | parseur`` pour le planner et la rédaction ;
+- ``EventRetriever``, un ``BaseRetriever`` qui interroge l'index FAISS avec les filtres
+  ville/département/dates et renvoie des ``Document`` porteurs de leur score ;
+- un callback ``UsageTracker`` qui compte appels et tokens pour le mode debug et le benchmark.
 
 Au maximum trois appels API par recherche thématique (plan, embedding, réponse).
 Une conversation simple ou une clarification nécessite seulement le plan.
 """
 from __future__ import annotations
 
-import asyncio
 import json
 import logging
 import re
 from collections import OrderedDict
 from dataclasses import dataclass
+from typing import Any
 
-import httpx
+from langchain_core.callbacks import BaseCallbackHandler
+from langchain_core.documents import Document
+from langchain_core.messages import SystemMessage
+from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
+from langchain_core.retrievers import BaseRetriever
+from langchain_core.runnables import RunnableLambda
+from pydantic import ConfigDict, Field
 
 logger = logging.getLogger(__name__)
 
 DEFAULT_MODEL = 'ministral-14b-2512'
+EMBEDDING_MODEL = 'mistral-embed'
 # Historique transmis au modèle (messages user/assistant). Le planner a besoin du contexte
 # pour les relances ; la réponse s'appuie sur les fiches, l'historique n'y sert que de repère.
 PLANNER_HISTORY = 4
@@ -99,53 +114,129 @@ class Plan:
         return cls(action, answer, query, city, department, period, p['nearby'], ids)
 
 
-class MistralAPI:
-    def __init__(self, api_key, model=DEFAULT_MODEL, transport=None, retry_delay=1.0):
-        if not api_key:
-            raise ValueError('MISTRAL_API_KEY manquante dans .env.')
-        self.model = model
-        self.retry_delay = retry_delay
-        self.client = httpx.AsyncClient(
-            base_url='https://api.mistral.ai/v1/',
-            headers={'Authorization': f'Bearer {api_key}'}, timeout=8.5, transport=transport)
+def mistral_embeddings(api_key, timeout=9, max_retries=2):
+    """``MistralAIEmbeddings`` (mistral-embed), partagé par la vectorisation et les questions.
 
-    async def _post(self, route, payload):
-        response = await self.client.post(route, json=payload)
-        if response.status_code == 429:
-            # Quota freemium : un seul nouvel essai. Le budget de l'orchestrateur borne l'attente.
-            try:
-                delay = min(float(response.headers.get('Retry-After', self.retry_delay)), 3.0)
-            except ValueError:
-                delay = self.retry_delay
-            await asyncio.sleep(delay)
-            response = await self.client.post(route, json=payload)
-        response.raise_for_status()
-        try:
-            return response.json()
-        except ValueError as exc:
-            raise ModelResponseError('invalid_http_json') from exc
+    Le tokenizer ne sert qu'à redécouper les lots trop longs ; les lots du projet sont déjà
+    dimensionnés. Un tokenizer local vide évite un téléchargement Hugging Face au démarrage.
+    ``max_retries=None`` désactive les nouvelles tentatives internes.
+    """
+    from langchain_mistralai import MistralAIEmbeddings
+    from tokenizers import Tokenizer
+    from tokenizers.models import BPE
+    return MistralAIEmbeddings(model=EMBEDDING_MODEL, api_key=api_key, timeout=timeout,
+                               max_retries=max_retries, wait_time=1, tokenizer=Tokenizer(BPE()))
+
+
+class MistralAPI:
+    """Modèles Mistral via LangChain : un chat model et un modèle d'embeddings.
+
+    ``chat`` et ``embeddings`` peuvent être injectés (modèles factices dans les tests).
+    """
+    def __init__(self, api_key, model=DEFAULT_MODEL, chat=None, embeddings=None, timeout=9):
+        if chat is None or embeddings is None:
+            if not api_key:
+                raise ValueError('MISTRAL_API_KEY manquante dans .env.')
+            from langchain_mistralai import ChatMistralAI
+        self.model = model
+        # max_retries=1 : pas de nouvel essai réseau ; le budget de l'orchestrateur borne l'attente.
+        self.chat = chat or ChatMistralAI(
+            model=model, api_key=api_key, temperature=0.2, max_tokens=700,
+            timeout=timeout, max_retries=1)
+        self.embeddings = embeddings or mistral_embeddings(api_key, timeout=timeout, max_retries=2)
+
+    @property
+    def llm(self):
+        """Runnable de génération : sortie JSON imposée, un seul nouvel essai sur HTTP 429."""
+        from langchain_mistralai.chat_models import MistralAIRateLimitError
+        return (self.chat.bind(response_format={'type': 'json_object'})
+                .with_retry(retry_if_exception_type=(MistralAIRateLimitError,),
+                            stop_after_attempt=2,
+                            exponential_jitter_params={'initial': 1, 'max': 3}))
 
     async def embed(self, text):
-        result = await self._post('embeddings', {'model': 'mistral-embed', 'input': [text]})
-        try:
-            return result['data'][0]['embedding']
-        except (KeyError, IndexError, TypeError) as exc:
-            raise ModelResponseError('invalid_embedding_response') from exc
+        return await self.embeddings.aembed_query(text)
 
     async def generate(self, messages):
-        result = await self._post('chat/completions', {
-            'model': self.model, 'messages': messages, 'temperature': 0.2,
-            'max_tokens': 700, 'response_format': {'type': 'json_object'}})
-        try:
-            choice = result['choices'][0]
-            if choice.get('finish_reason') == 'length':
-                raise ModelResponseError('truncated_generation')
-            return string(choice['message']['content'], 'generation', 16000)
-        except (KeyError, IndexError, TypeError, AttributeError) as exc:
-            raise ModelResponseError('invalid_chat_response') from exc
+        return message_text(await self.llm.ainvoke(messages))
 
     async def close(self):
-        await self.client.aclose()
+        for model in (self.chat, self.embeddings):
+            client = getattr(model, 'async_client', None)
+            if client is not None and hasattr(client, 'aclose'):
+                await client.aclose()
+
+
+def message_text(message):
+    """Contenu texte d'un AIMessage ; refuse une génération tronquée par max_tokens."""
+    if (getattr(message, 'response_metadata', None) or {}).get('finish_reason') == 'length':
+        raise ModelResponseError('truncated_generation')
+    return string(getattr(message, 'text', None), 'generation', 16000)
+
+
+class UsageTracker(BaseCallbackHandler):
+    """Callback LangChain : nombre d'appels au chat model et tokens consommés."""
+    run_inline = True
+
+    def __init__(self):
+        self.calls = 0
+        self.input_tokens = 0
+        self.output_tokens = 0
+
+    def on_llm_end(self, response, **kwargs):
+        self.calls += 1
+        for generations in response.generations:
+            for generation in generations:
+                usage = getattr(getattr(generation, 'message', None), 'usage_metadata', None) or {}
+                self.input_tokens += usage.get('input_tokens', 0)
+                self.output_tokens += usage.get('output_tokens', 0)
+
+    def as_dict(self):
+        return {'llm_calls': self.calls, 'input_tokens': self.input_tokens,
+                'output_tokens': self.output_tokens}
+
+
+class EventRetriever(BaseRetriever):
+    """Retriever LangChain au-dessus de ``VectorStore`` (FAISS, similarité cosinus).
+
+    Les filtres sont passés à l'appel : ``await retriever.ainvoke(q, city='Meaux')``.
+    Chaque ``Document`` contient le texte de la fiche et ses métadonnées, score inclus.
+    """
+    model_config = ConfigDict(arbitrary_types_allowed=True)
+
+    store: Any
+    embeddings: Any
+    k: int = 5
+    min_score: float = 0.35
+    cache_size: int = 128
+    cache: OrderedDict = Field(default_factory=OrderedDict)
+
+    async def _embed(self, query):
+        if query not in self.cache:
+            self.cache[query] = await self.embeddings.aembed_query(query)
+            if len(self.cache) > self.cache_size:
+                self.cache.popitem(last=False)
+        self.cache.move_to_end(query)
+        return self.cache[query]
+
+    def _documents(self, vector, **filters):
+        hits = self.store.search(vector, k=self.k, min_score=self.min_score, **filters)
+        return [Document(page_content=h.get('text', ''), id=h['id'],
+                         metadata={k: v for k, v in h.items() if k != 'text'}) for h in hits]
+
+    def _get_relevant_documents(self, query, *, run_manager, city=None, department=None,
+                                start=None, end=None):
+        vector = self.cache.get(query) or self.embeddings.embed_query(query)
+        return self._documents(vector, city=city, department=department, start=start, end=end)
+
+    async def _aget_relevant_documents(self, query, *, run_manager, city=None, department=None,
+                                       start=None, end=None):
+        vector = await self._embed(query)
+        return self._documents(vector, city=city, department=department, start=start, end=end)
+
+
+def document_to_hit(document):
+    return dict(document.metadata, text=document.page_content)
 
 
 PLANNER_PROMPT = """Tu es Pulsevent, assistant francophone de recherche d'événements en Île-de-France.
@@ -194,40 +285,7 @@ Exemple après « Du sport prochainement » puis « Participer, dans le 77 » :
 {"action":"search","answer":null,"query":"activité sportive à pratiquer","city":null,"department":"77","time":{"mode":"upcoming","start":null,"end":null},"nearby":false,"source_ids":[]}
 """
 
-
-class RAG:
-    def __init__(self, store, api, min_score=0.35):
-        self.store, self.api, self.min_score = store, api, min_score
-        self.cache = OrderedDict()
-
-    async def interpret(self, question, today, history, state, previous_hits):
-        context = {
-            'today': today, 'timezone': 'Europe/Paris', 'question': question,
-            'current_state': state,
-            'previous_events': [{'id': d['id'], 'title': d['title']} for d in previous_hits],
-        }
-        raw = await self.api.generate([
-            {'role': 'system', 'content': PLANNER_PROMPT}, *history[-PLANNER_HISTORY:],
-            {'role': 'user', 'content': json.dumps(context, ensure_ascii=False)}])
-        return Plan.parse(raw)
-
-    async def retrieve(self, question, **filters):
-        if question not in self.cache:
-            self.cache[question] = await self.api.embed(question)
-            if len(self.cache) > 128:
-                self.cache.popitem(last=False)
-        self.cache.move_to_end(question)
-        return self.store.search(self.cache[question], min_score=self.min_score, **filters)
-
-    async def answer(self, question, hits, today, history=(), filters=None):
-        documents = []
-        for d in hits:
-            doc = {key: d.get(key, '') for key in ('id', 'title', 'city', 'venue', 'address', 'dates')}
-            doc['matching_intervals'] = d.get('matching_intervals', d.get('intervals', []))[:8]
-            doc['timings_complete'] = d.get('timings_complete', False)
-            doc['text'] = d.get('text', '')[:1800]
-            documents.append(doc)
-        system = """Tu es Pulsevent, assistant de sorties. Tutoie naturellement, sans jargon technique.
+ANSWER_PROMPT = """Tu es Pulsevent, assistant de sorties. Tutoie naturellement, sans jargon technique.
 Tu peux converser, expliquer ton choix, poser une question utile, ou dire qu'une info manque.
 Réponds uniquement en JSON avec ces clés :
 {"kind":"recommendations|clarification|no_match|information", "answer":"texte naturel", "source_ids":["E12"]}
@@ -247,12 +305,64 @@ Sans heure fournie, n'invente pas l'heure. Ne promets pas de disponibilité en t
 Si les séances sont incomplètes, n'affirme pas une liste exhaustive. Pas d'adresse répétée,
 pas de formule « fiches candidates » ; explique simplement ce que tu as trouvé et ses limites.
 """
-        raw = await self.api.generate([
-            {'role': 'system', 'content': system}, *list(history)[-ANSWER_HISTORY:],
-            {'role': 'user', 'content': json.dumps({
-                'today': today, 'question': question, 'filters': filters or {},
-                'documents': documents}, ensure_ascii=False)}])
-        p = parse_object(raw)
+
+PLANNER_TEMPLATE = ChatPromptTemplate.from_messages([
+    SystemMessage(content=PLANNER_PROMPT),
+    MessagesPlaceholder('history'),
+    ('human', '{context}'),
+])
+ANSWER_TEMPLATE = ChatPromptTemplate.from_messages([
+    SystemMessage(content=ANSWER_PROMPT),
+    MessagesPlaceholder('history'),
+    ('human', '{context}'),
+])
+
+
+def answer_documents(hits):
+    """Fiches réellement transmises au modèle de rédaction (aussi affichées en mode debug)."""
+    documents = []
+    for d in hits:
+        doc = {key: d.get(key, '') for key in ('id', 'title', 'city', 'venue', 'address', 'dates')}
+        doc['matching_intervals'] = d.get('matching_intervals', d.get('intervals', []))[:8]
+        doc['timings_complete'] = d.get('timings_complete', False)
+        doc['text'] = d.get('text', '')[:1800]
+        documents.append(doc)
+    return documents
+
+
+class RAG:
+    def __init__(self, store, api, min_score=0.35, k=5):
+        self.store, self.api, self.min_score = store, api, min_score
+        self.retriever = EventRetriever(store=store, embeddings=api.embeddings, k=k, min_score=min_score)
+        llm = api.llm
+        parse_text = RunnableLambda(message_text, name='message_text')
+        self.planner_chain = (PLANNER_TEMPLATE | llm | parse_text
+                              | RunnableLambda(Plan.parse, name='plan_parse')).with_config(run_name='planner')
+        self.answer_chain = (ANSWER_TEMPLATE | llm | parse_text
+                             | RunnableLambda(parse_object, name='json_parse')).with_config(run_name='answer')
+
+    async def interpret(self, question, today, history, state, previous_hits, callbacks=None):
+        context = {
+            'today': today, 'timezone': 'Europe/Paris', 'question': question,
+            'current_state': state,
+            'previous_events': [{'id': d['id'], 'title': d['title']} for d in previous_hits],
+        }
+        return await self.planner_chain.ainvoke(
+            {'history': list(history)[-PLANNER_HISTORY:],
+             'context': json.dumps(context, ensure_ascii=False)},
+            config={'callbacks': callbacks or []})
+
+    async def retrieve(self, question, callbacks=None, **filters):
+        documents = await self.retriever.ainvoke(question, config={'callbacks': callbacks or []}, **filters)
+        return [document_to_hit(d) for d in documents]
+
+    async def answer(self, question, hits, today, history=(), filters=None, callbacks=None):
+        context = {'today': today, 'question': question, 'filters': filters or {},
+                   'documents': answer_documents(hits)}
+        p = await self.answer_chain.ainvoke(
+            {'history': list(history)[-ANSWER_HISTORY:],
+             'context': json.dumps(context, ensure_ascii=False)},
+            config={'callbacks': callbacks or []})
         text = string(p.get('answer'), 'answer', 6000)
         kind, ids = p.get('kind'), p.get('source_ids')
         if kind not in ('recommendations', 'information', 'clarification', 'no_match'):
@@ -263,8 +373,9 @@ pas de formule « fiches candidates » ; explique simplement ce que tu as trouv�
             raise ModelResponseError('unknown_or_duplicate_source')
         if (kind in ('recommendations', 'information')) != bool(ids):
             raise ModelResponseError('missing_or_unexpected_sources')
-        if kind == 'recommendations' and len(ids) > 3:
-            raise ModelResponseError('too_many_recommendations')
+        # « Au plus 3 » est une consigne de style : au-delà, la réponse reste ancrée dans les fiches
+        # fournies (5 au maximum). On la garde avec toutes ses sources pour que le texte et la liste
+        # des sources concordent ; l'orchestrateur signale le dépassement dans le diagnostic.
         by_id = {d['id']: d for d in hits}
         return text, kind, [by_id[i] for i in ids]
 

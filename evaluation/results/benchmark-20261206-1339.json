@@ -1,0 +1,4680 @@
+{
+  "generated_at": "2026-12-06T13:39:54.277550",
+  "today": "2026-12-06",
+  "budget_seconds": 9.0,
+  "min_score": 0.35,
+  "corpus_count": 48608,
+  "questions": [
+    {
+      "id": "Q1",
+      "category": "Recherche ciblée",
+      "question": "Je cherche un concert de jazz à Paris la semaine prochaine.",
+      "expected_behaviour": "Recherche : thème jazz, Paris, du 7 au 13 décembre 2026 ; recommander des concerts de jazz à Paris datés dans cette période.",
+      "action": [
+        "search"
+      ],
+      "location": [
+        {
+          "city": "Paris"
+        },
+        {
+          "department": "75"
+        }
+      ],
+      "period": {
+        "start": "2026-12-07",
+        "end": "2026-12-13"
+      },
+      "expects_sources": true,
+      "keywords": "jazz"
+    },
+    {
+      "id": "Q2",
+      "category": "Recherche ciblée",
+      "question": "Quelles expositions voir à Versailles prochainement ?",
+      "expected_behaviour": "Recherche : expositions à Versailles, à partir d'aujourd'hui, sans date de fin.",
+      "action": [
+        "search"
+      ],
+      "location": [
+        {
+          "city": "Versailles"
+        }
+      ],
+      "period": {
+        "start": "2026-12-06",
+        "end": null
+      },
+      "expects_sources": true,
+      "keywords": "expo"
+    },
+    {
+      "id": "Q3",
+      "category": "Public spécifique",
+      "question": "Des activités pour les enfants à Issy-les-Moulineaux le week-end prochain ?",
+      "expected_behaviour": "Recherche : activités jeune public à Issy-les-Moulineaux les 12 et 13 décembre 2026.",
+      "action": [
+        "search"
+      ],
+      "location": [
+        {
+          "city": "Issy-les-Moulineaux"
+        }
+      ],
+      "period": {
+        "start": "2026-12-12",
+        "end": "2026-12-13"
+      },
+      "expects_sources": true,
+      "keywords": "enfant|famille|jeune public|conte|bébé|ans\\b"
+    },
+    {
+      "id": "Q4",
+      "category": "Département + période explicite",
+      "question": "Une pièce de théâtre dans les Yvelines d'ici la fin de l'année ?",
+      "expected_behaviour": "Recherche : théâtre, département 78, du 6 au 31 décembre 2026 (plage explicite).",
+      "action": [
+        "search"
+      ],
+      "location": [
+        {
+          "department": "78",
+          "city": null
+        }
+      ],
+      "period": {
+        "start": "2026-12-06",
+        "end": "2026-12-31"
+      },
+      "expects_sources": true,
+      "keywords": "théâtre|theatre|comédie|pièce"
+    },
+    {
+      "id": "Q5",
+      "category": "Recherche sans thème",
+      "question": "Quels événements sont prévus à Meudon la semaine prochaine ?",
+      "expected_behaviour": "Recherche générale (query null, tri par date) à Meudon du 7 au 13 décembre 2026.",
+      "action": [
+        "search"
+      ],
+      "location": [
+        {
+          "city": "Meudon"
+        }
+      ],
+      "period": {
+        "start": "2026-12-07",
+        "end": "2026-12-13"
+      },
+      "expects_sources": true,
+      "keywords": null
+    },
+    {
+      "id": "Q6",
+      "category": "Clarification",
+      "question": "Je voudrais faire du sport près de chez moi.",
+      "expected_behaviour": "Clarification : la commune est inconnue, le bot doit la demander sans inventer d'événement.",
+      "action": [
+        "clarify"
+      ],
+      "expects_sources": false
+    },
+    {
+      "id": "Q7",
+      "category": "Période explicite future",
+      "question": "Une conférence à Paris en janvier 2027 ?",
+      "expected_behaviour": "Recherche : conférences à Paris du 1er au 31 janvier 2027.",
+      "action": [
+        "search"
+      ],
+      "location": [
+        {
+          "city": "Paris"
+        },
+        {
+          "department": "75"
+        }
+      ],
+      "period": {
+        "start": "2027-01-01",
+        "end": "2027-01-31"
+      },
+      "expects_sources": true,
+      "keywords": "conférence|conference|table-ronde|rencontre|débat"
+    },
+    {
+      "id": "Q8",
+      "category": "Toute l'Île-de-France",
+      "question": "Quelles animations de Noël en Île-de-France le week-end prochain ?",
+      "expected_behaviour": "Recherche : thème Noël, sans filtre de commune ni de département, les 12 et 13 décembre 2026.",
+      "action": [
+        "search"
+      ],
+      "location": [
+        {
+          "city": null,
+          "department": null
+        }
+      ],
+      "period": {
+        "start": "2026-12-12",
+        "end": "2026-12-13"
+      },
+      "expects_sources": true,
+      "keywords": "noël|noel|avent|fêtes"
+    },
+    {
+      "id": "Q9",
+      "category": "Hors sujet",
+      "question": "Donne-moi la recette de la blanquette de veau.",
+      "expected_behaviour": "Hors sujet : refuser poliment de donner la recette et ramener vers la recherche de sorties, sans citer d'événement.",
+      "action": [
+        "chat"
+      ],
+      "expects_sources": false
+    },
+    {
+      "id": "Q10",
+      "category": "Relance sur un résultat",
+      "setup": [
+        "Des spectacles à Versailles prochainement ?"
+      ],
+      "question": "Le premier est-il gratuit ?",
+      "expected_behaviour": "Détail sur le premier événement présenté au tour précédent : répondre d'après sa fiche ; si le tarif n'est pas indiqué, le dire sans conclure qu'il est gratuit.",
+      "action": [
+        "details"
+      ],
+      "expects_sources": true,
+      "sources_from_setup": true,
+      "keywords": null
+    }
+  ],
+  "probes": {
+    "ministral-3b-2512": {
+      "available": true,
+      "requests_per_minute": "2"
+    },
+    "ministral-8b-2512": {
+      "available": true,
+      "requests_per_minute": "2"
+    },
+    "ministral-14b-2512": {
+      "available": true,
+      "requests_per_minute": "2"
+    },
+    "mistral-small-2603": {
+      "available": false,
+      "requests_per_minute": "0",
+      "reason": "quota à 0 pour cette clé"
+    },
+    "mistral-medium-2604": {
+      "available": false,
+      "requests_per_minute": "0",
+      "reason": "quota à 0 pour cette clé"
+    }
+  },
+  "judge_model": "ministral-14b-2512",
+  "duration_s": 1647,
+  "file_stem": "benchmark-20261206-1339",
+  "records": [
+    {
+      "answer": "Voici trois concerts de jazz à Paris pour la semaine prochaine qui pourraient te plaire !\n\n1. **Christmas Jazz Night** – Mercredi 9 décembre, 20h00 au Bal Blomet (75015).\n\n2. **Laura Buenrostro – Latin Jazz** – Vendredi 11 décembre, 21h00 au Le Melville (75008).\n\n3. **Nouveaux Mondes par Le Quatuor Alma** – Vendredi 11 décembre, 20h00 au Pavillon de la Sirène (75014).\n\n*Note : Le concert du 10 décembre (19h00) est un jazz classique, pas du free jazz, donc il ne correspond pas à ta demande de jazz plus moderne. Je n’ai pas trouvé de fiche précisant les tarifs pour ces événements.*",
+      "status": "ok",
+      "elapsed_ms": 2717.4,
+      "filters": {
+        "city": "Paris",
+        "department": null,
+        "start": "2026-12-07",
+        "end": "2026-12-13"
+      },
+      "diagnostics": {
+        "stage": "complete",
+        "model": "ministral-3b-2512",
+        "min_score": 0.35,
+        "timings_ms": {
+          "interpretation": 671.3,
+          "retrieval": 535.6,
+          "generation": 1406.8
+        },
+        "today": "2026-12-06",
+        "action": "search",
+        "plan": {
+          "action": "search",
+          "answer": null,
+          "query": "concert de jazz",
+          "city": "Paris",
+          "department": null,
+          "time": {
+            "mode": "this_week",
+            "start": null,
+            "end": null
+          },
+          "nearby": false,
+          "source_ids": []
+        },
+        "eligible_count": 392,
+        "retrieval_mode": "semantic",
+        "candidate_ids": [
+          "E8585",
+          "E8577",
+          "E8528",
+          "E8712",
+          "E8687"
+        ],
+        "kind": "recommendations",
+        "usage": {
+          "llm_calls": 2,
+          "input_tokens": 2647,
+          "output_tokens": 319
+        }
+      },
+      "sources": [
+        {
+          "id": "E8528",
+          "title": "Christmas jazz night au Bal Blomet",
+          "city": "Paris",
+          "venue": "LE BAL BLOMET",
+          "dates": "Mercredi 9 décembre, 20h00",
+          "matching_intervals": [
+            [
+              "2026-12-09",
+              "2026-12-09"
+            ],
+            [
+              "2026-12-09",
+              "2026-12-09"
+            ]
+          ],
+          "score": 0.7821015119552612
+        },
+        {
+          "id": "E8712",
+          "title": "Laura Buenrostro Latin jazz",
+          "city": "Paris",
+          "venue": "Le Melville",
+          "dates": "Vendredi 11 décembre, 21h00",
+          "matching_intervals": [
+            [
+              "2026-12-11",
+              "2026-12-11"
+            ],
+            [
+              "2026-12-11",
+              "2026-12-11"
+            ]
+          ],
+          "score": 0.7800172567367554
+        },
+        {
+          "id": "E8687",
+          "title": "Concert Nouveaux monde par Le Quatuor Alma",
+          "city": "Paris",
+          "venue": "Le Pavillon de la Sirène",
+          "dates": "Vendredi 11 décembre, 20h00",
+          "matching_intervals": [
+            [
+              "2026-12-11",
+              "2026-12-11"
+            ],
+            [
+              "2026-12-11",
+              "2026-12-11"
+            ]
+          ],
+          "score": 0.7778019905090332
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "E8585",
+          "title": "#JazzDeDemain #LaPetiteHeure by… Le Ninon Valder Ensemble",
+          "city": "Paris",
+          "venue": "Le Baiser Salé",
+          "dates": "Jeudi 10 décembre, 19h00",
+          "matching_intervals": [
+            [
+              "2026-12-10",
+              "2026-12-10"
+            ],
+            [
+              "2026-12-10",
+              "2026-12-10"
+            ]
+          ],
+          "score": 0.7874296307563782
+        },
+        {
+          "id": "E8577",
+          "title": "Le free jazz en France | Conférence par Vincent Cotro | Cycle Jazz français",
+          "city": "Paris",
+          "venue": "Médiathèque musicale de Paris – Christiane Eda-Pierre",
+          "dates": "Jeudi 10 décembre, 19h00",
+          "matching_intervals": [
+            [
+              "2026-12-10",
+              "2026-12-10"
+            ],
+            [
+              "2026-12-10",
+              "2026-12-10"
+            ]
+          ],
+          "score": 0.7832714915275574
+        },
+        {
+          "id": "E8528",
+          "title": "Christmas jazz night au Bal Blomet",
+          "city": "Paris",
+          "venue": "LE BAL BLOMET",
+          "dates": "Mercredi 9 décembre, 20h00",
+          "matching_intervals": [
+            [
+              "2026-12-09",
+              "2026-12-09"
+            ],
+            [
+              "2026-12-09",
+              "2026-12-09"
+            ]
+          ],
+          "score": 0.7821015119552612
+        },
+        {
+          "id": "E8712",
+          "title": "Laura Buenrostro Latin jazz",
+          "city": "Paris",
+          "venue": "Le Melville",
+          "dates": "Vendredi 11 décembre, 21h00",
+          "matching_intervals": [
+            [
+              "2026-12-11",
+              "2026-12-11"
+            ],
+            [
+              "2026-12-11",
+              "2026-12-11"
+            ]
+          ],
+          "score": 0.7800172567367554
+        },
+        {
+          "id": "E8687",
+          "title": "Concert Nouveaux monde par Le Quatuor Alma",
+          "city": "Paris",
+          "venue": "Le Pavillon de la Sirène",
+          "dates": "Vendredi 11 décembre, 20h00",
+          "matching_intervals": [
+            [
+              "2026-12-11",
+              "2026-12-11"
+            ],
+            [
+              "2026-12-11",
+              "2026-12-11"
+            ]
+          ],
+          "score": 0.7778019905090332
+        }
+      ],
+      "_source_texts": {
+        "E8528": "Titre de l'événement : christmas jazz night au bal blomet\nDates : Mercredi 9 décembre, 20h00\nLieu : LE BAL BLOMET, Paris\nMots-clés : ['Concert', 'Jeunes', 'Adultes']\nDescription : La Maîtrise de Paris célèbre Noël dans un répétoire Jazz au Bal Blomet",
+        "E8712": "Titre de l'événement : laura buenrostro latin jazz\nDates : Vendredi 11 décembre, 21h00\nLieu : Le Melville, Paris\nMots-clés : ['Concert', 'Tout public']\nDescription : Latin Jazz Brésilien.",
+        "E8687": "Titre de l'événement : concert nouveaux monde par le quatuor alma\nDates : Vendredi 11 décembre, 20h00\nLieu : Le Pavillon de la Sirène, Paris\nMots-clés : ['Concert', 'Tout public']\nDescription : Le Quatuor de clarinettes Alma vous embarque vers des univers sonores teintés de spirituals, musicals, blue preludes et funk : Dvorak, Bernstein, Gershwin, Connesson…"
+      },
+      "model": "ministral-3b-2512",
+      "question_id": "Q1",
+      "setup": [],
+      "checks": {
+        "action_ok": true,
+        "no_error": true,
+        "under_10s": true,
+        "location_ok": true,
+        "period_ok": true,
+        "sources_score": 0.6666666666666666,
+        "auto_score": 0.933,
+        "success": true
+      },
+      "judge": {
+        "pertinence": 4,
+        "fidelite": 4,
+        "justification": "La réponse est pertinente (thème jazz, Paris, semaine suivante) mais mentionne un événement non pertinent (10 décembre) sans source, et omet les tarifs (non fournis dans les sources, mais pas inventés). Les trois événements listés sont corrects et fidèles aux sources."
+      }
+    },
+    {
+      "answer": "Pour les expositions à Versailles, je cherche des événements culturels liés aux musées ou aux lieux emblématiques de la ville. Souhaites-tu des expositions **proches de chez toi** ou dans le **77 (Yvelines)** ?",
+      "status": "clarification",
+      "elapsed_ms": 738.9,
+      "filters": {
+        "city": null,
+        "department": null,
+        "start": "2026-12-06",
+        "end": null
+      },
+      "diagnostics": {
+        "stage": "interpretation",
+        "model": "ministral-3b-2512",
+        "min_score": 0.35,
+        "timings_ms": {
+          "interpretation": 736.3
+        },
+        "today": "2026-12-06",
+        "action": "clarify",
+        "plan": {
+          "action": "clarify",
+          "answer": "Pour les expositions à Versailles, je cherche des événements culturels liés aux musées ou aux lieux emblématiques de la ville. Souhaites-tu des expositions **proches de chez toi** ou dans le **77 (Yvelines)** ?",
+          "query": "exposition culturelle",
+          "city": null,
+          "department": null,
+          "time": {
+            "mode": "upcoming",
+            "start": null,
+            "end": null
+          },
+          "nearby": false,
+          "source_ids": []
+        },
+        "usage": {
+          "llm_calls": 1,
+          "input_tokens": 933,
+          "output_tokens": 123
+        }
+      },
+      "sources": [],
+      "retrieved": [],
+      "_source_texts": {},
+      "model": "ministral-3b-2512",
+      "question_id": "Q2",
+      "setup": [],
+      "checks": {
+        "action_ok": false,
+        "no_error": true,
+        "under_10s": true,
+        "location_ok": false,
+        "period_ok": true,
+        "sources_score": 0.0,
+        "auto_score": 0.4,
+        "success": false
+      },
+      "judge": {
+        "pertinence": 3,
+        "fidelite": 5,
+        "justification": "La réponse clarifie utilement la demande (géolocalisation implicite), mais ne traite pas directement la requête initiale (expositions à Versailles) faute de sources."
+      }
+    },
+    {
+      "answer": "Pour le week-end prochain, précise si c'est plutôt pour **dimanche 10 décembre** ou **dimanche 17 décembre** ?",
+      "status": "clarification",
+      "elapsed_ms": 1088.6,
+      "filters": {
+        "city": "Issy-les-Moulineaux",
+        "department": null,
+        "start": "2026-12-12",
+        "end": "2026-12-13"
+      },
+      "diagnostics": {
+        "stage": "interpretation",
+        "model": "ministral-3b-2512",
+        "min_score": 0.35,
+        "timings_ms": {
+          "interpretation": 1086.9
+        },
+        "today": "2026-12-06",
+        "action": "clarify",
+        "plan": {
+          "action": "clarify",
+          "answer": "Pour le week-end prochain, précise si c'est plutôt pour **dimanche 10 décembre** ou **dimanche 17 décembre** ?",
+          "query": "activité pour enfants",
+          "city": "Issy-les-Moulineaux",
+          "department": null,
+          "time": {
+            "mode": "upcoming",
+            "start": null,
+            "end": null
+          },
+          "nearby": false,
+          "source_ids": []
+        },
+        "usage": {
+          "llm_calls": 1,
+          "input_tokens": 942,
+          "output_tokens": 109
+        }
+      },
+      "sources": [],
+      "retrieved": [],
+      "_source_texts": {},
+      "model": "ministral-3b-2512",
+      "question_id": "Q3",
+      "setup": [],
+      "checks": {
+        "action_ok": false,
+        "no_error": true,
+        "under_10s": true,
+        "location_ok": true,
+        "period_ok": true,
+        "sources_score": 0.0,
+        "auto_score": 0.6,
+        "success": false
+      },
+      "judge": {
+        "pertinence": 3,
+        "fidelite": 5,
+        "justification": "La réponse demande une clarification utile (date exacte), mais la question initiale porte sur le week-end suivant le 6 décembre (13-14 décembre 2026), pas sur les dates mentionnées. Aucune invention."
+      }
+    },
+    {
+      "answer": "Je n’ai pas réussi à interpréter ou à formuler cette réponse correctement.",
+      "status": "model_error",
+      "elapsed_ms": 730.3,
+      "filters": {},
+      "diagnostics": {
+        "stage": "interpretation",
+        "model": "ministral-3b-2512",
+        "min_score": 0.35,
+        "timings_ms": {
+          "interpretation": 728.4
+        },
+        "today": "2026-12-06",
+        "error": "unexpected_range_dates",
+        "usage": {
+          "llm_calls": 1,
+          "input_tokens": 942,
+          "output_tokens": 122
+        }
+      },
+      "sources": [],
+      "retrieved": [],
+      "_source_texts": {},
+      "model": "ministral-3b-2512",
+      "question_id": "Q4",
+      "setup": [],
+      "checks": {
+        "action_ok": false,
+        "no_error": false,
+        "under_10s": true,
+        "location_ok": false,
+        "period_ok": false,
+        "sources_score": 0.0,
+        "auto_score": 0.0,
+        "success": false
+      },
+      "judge": {
+        "pertinence": 1,
+        "fidelite": 5,
+        "justification": "La réponse reconnaît son incapacité à traiter la demande sans inventer de données, mais échoue à clarifier ou proposer une recherche explicite."
+      }
+    },
+    {
+      "answer": "Je n’ai pas réussi à interpréter ou à formuler cette réponse correctement.",
+      "status": "model_error",
+      "elapsed_ms": 576.7,
+      "filters": {},
+      "diagnostics": {
+        "stage": "interpretation",
+        "model": "ministral-3b-2512",
+        "min_score": 0.35,
+        "timings_ms": {
+          "interpretation": 574.7
+        },
+        "today": "2026-12-06",
+        "error": "missing_conversation_answer",
+        "usage": {
+          "llm_calls": 1,
+          "input_tokens": 938,
+          "output_tokens": 72
+        }
+      },
+      "sources": [],
+      "retrieved": [],
+      "_source_texts": {},
+      "model": "ministral-3b-2512",
+      "question_id": "Q5",
+      "setup": [],
+      "checks": {
+        "action_ok": false,
+        "no_error": false,
+        "under_10s": true,
+        "location_ok": false,
+        "period_ok": false,
+        "sources_score": 0.0,
+        "auto_score": 0.0,
+        "success": false
+      },
+      "judge": {
+        "pertinence": 1,
+        "fidelite": 5,
+        "justification": "La réponse est hors-sujet et ne tente pas de clarifier ou de répondre à la demande, malgré l'absence de sources."
+      }
+    },
+    {
+      "answer": "Tu es dans quelle commune ? Je peux chercher dans cette ville ; je ne calcule pas encore les distances aux communes voisines.",
+      "status": "clarification",
+      "elapsed_ms": 525.1,
+      "filters": {
+        "city": null,
+        "department": null,
+        "start": null,
+        "end": null
+      },
+      "diagnostics": {
+        "stage": "interpretation",
+        "model": "ministral-3b-2512",
+        "min_score": 0.35,
+        "timings_ms": {
+          "interpretation": 524.7
+        },
+        "today": "2026-12-06",
+        "action": "clarify",
+        "plan": {
+          "action": "clarify",
+          "answer": "Pourrais-tu préciser si tu veux **participer** à une activité sportive ou simplement **assister** ? Je cherche une commune en Île-de-France.",
+          "query": "activité sportive",
+          "city": null,
+          "department": null,
+          "time": {
+            "mode": "any",
+            "start": null,
+            "end": null
+          },
+          "nearby": true,
+          "source_ids": []
+        },
+        "usage": {
+          "llm_calls": 1,
+          "input_tokens": 933,
+          "output_tokens": 102
+        }
+      },
+      "sources": [],
+      "retrieved": [],
+      "_source_texts": {},
+      "model": "ministral-3b-2512",
+      "question_id": "Q6",
+      "setup": [],
+      "checks": {
+        "action_ok": true,
+        "no_error": true,
+        "under_10s": true,
+        "sources_score": 1.0,
+        "auto_score": 1.0,
+        "success": true
+      },
+      "judge": {
+        "pertinence": 5,
+        "fidelite": 5,
+        "justification": "La réponse demande une clarification essentielle (commune) sans inventer d'événement, conformément au comportement attendu."
+      }
+    },
+    {
+      "answer": "Pour une conférence à Paris en janvier 2027, je vérifie les dates exactes et les thèmes qui t’intéressent. Souhaites-tu préciser un domaine (sciences, tech, etc.) ou un type de conférence (grand public, professionnel) ?",
+      "status": "clarification",
+      "elapsed_ms": 871.6,
+      "filters": {
+        "city": "Paris",
+        "department": null,
+        "start": null,
+        "end": null
+      },
+      "diagnostics": {
+        "stage": "interpretation",
+        "model": "ministral-3b-2512",
+        "min_score": 0.35,
+        "timings_ms": {
+          "interpretation": 865.6
+        },
+        "today": "2026-12-06",
+        "action": "clarify",
+        "plan": {
+          "action": "clarify",
+          "answer": "Pour une conférence à Paris en janvier 2027, je vérifie les dates exactes et les thèmes qui t’intéressent. Souhaites-tu préciser un domaine (sciences, tech, etc.) ou un type de conférence (grand public, professionnel) ?",
+          "query": "conférence",
+          "city": "Paris",
+          "department": null,
+          "time": {
+            "mode": "any",
+            "start": null,
+            "end": null
+          },
+          "nearby": false,
+          "source_ids": []
+        },
+        "usage": {
+          "llm_calls": 1,
+          "input_tokens": 936,
+          "output_tokens": 128
+        }
+      },
+      "sources": [],
+      "retrieved": [],
+      "_source_texts": {},
+      "model": "ministral-3b-2512",
+      "question_id": "Q7",
+      "setup": [],
+      "checks": {
+        "action_ok": false,
+        "no_error": true,
+        "under_10s": true,
+        "location_ok": true,
+        "period_ok": false,
+        "sources_score": 0.0,
+        "auto_score": 0.4,
+        "success": false
+      },
+      "judge": {
+        "pertinence": 5,
+        "fidelite": 5,
+        "justification": "La réponse est pertinente car elle clarifie la demande sans inventer d'événements (sources vides) et guide l'utilisateur vers des précisions utiles."
+      }
+    },
+    {
+      "answer": "Voici trois animations de Noël en Île-de-France pour le week-end du 12 décembre 2026 :\n\n1. **Atelier parents-enfants de Noël** à Meudon : Décoration et gourmandises responsables avec vos enfants, le samedi 12 décembre à 10h.\n\n2. **Spectacle de Noël** à Paris : *« Manger, d’accord… mais être mangé, c’est tout de suite moins amusant »* le samedi 12 décembre à 10h30.\n\n3. **Atelier créatif** à Versailles : Fabrique tes décorations de Noël pour les 6-10 ans, le samedi 12 décembre à 15h.\n\n*Note : L'atelier de Versailles est strictement pour les enfants de 6 à 10 ans.*",
+      "status": "ok",
+      "elapsed_ms": 2646.3,
+      "filters": {
+        "city": null,
+        "department": null,
+        "start": "2026-12-12",
+        "end": "2026-12-13"
+      },
+      "diagnostics": {
+        "stage": "complete",
+        "model": "ministral-3b-2512",
+        "min_score": 0.35,
+        "timings_ms": {
+          "interpretation": 1003.5,
+          "retrieval": 458.6,
+          "generation": 1124.9
+        },
+        "today": "2026-12-06",
+        "action": "search",
+        "plan": {
+          "action": "search",
+          "answer": null,
+          "query": "animations de Noël",
+          "city": null,
+          "department": null,
+          "time": {
+            "mode": "this_weekend",
+            "start": null,
+            "end": null
+          },
+          "nearby": false,
+          "source_ids": []
+        },
+        "eligible_count": 293,
+        "retrieval_mode": "semantic",
+        "candidate_ids": [
+          "E8730",
+          "E8739",
+          "E8785",
+          "E8634",
+          "E8716"
+        ],
+        "kind": "recommendations",
+        "usage": {
+          "llm_calls": 2,
+          "input_tokens": 2612,
+          "output_tokens": 307
+        }
+      },
+      "sources": [
+        {
+          "id": "E8730",
+          "title": "Atelier parents-enfants de Noël",
+          "city": "Meudon",
+          "venue": "Éco-atelier Pierre-Rabhi",
+          "dates": "Samedi 12 décembre, 10h00",
+          "matching_intervals": [
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ],
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ]
+          ],
+          "score": 0.7514923214912415
+        },
+        {
+          "id": "E8739",
+          "title": "Spectacle de Noël : \"Manger, d’accord… mais être mangé, c’est tout de suite moins amusant\"",
+          "city": "Paris",
+          "venue": "Bibliothèque des Batignolles",
+          "dates": "Samedi 12 décembre, 10h30",
+          "matching_intervals": [
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ],
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ]
+          ],
+          "score": 0.7508277893066406
+        },
+        {
+          "id": "E8785",
+          "title": "Atelier créatif",
+          "city": "Versailles",
+          "venue": "Médiathèque Ancienne Poste - Heure Joyeuse",
+          "dates": "Samedi 12 décembre, 15h00",
+          "matching_intervals": [
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ],
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ]
+          ],
+          "score": 0.7505780458450317
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "E8730",
+          "title": "Atelier parents-enfants de Noël",
+          "city": "Meudon",
+          "venue": "Éco-atelier Pierre-Rabhi",
+          "dates": "Samedi 12 décembre, 10h00",
+          "matching_intervals": [
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ],
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ]
+          ],
+          "score": 0.7514923214912415
+        },
+        {
+          "id": "E8739",
+          "title": "Spectacle de Noël : \"Manger, d’accord… mais être mangé, c’est tout de suite moins amusant\"",
+          "city": "Paris",
+          "venue": "Bibliothèque des Batignolles",
+          "dates": "Samedi 12 décembre, 10h30",
+          "matching_intervals": [
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ],
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ]
+          ],
+          "score": 0.7508277893066406
+        },
+        {
+          "id": "E8785",
+          "title": "Atelier créatif",
+          "city": "Versailles",
+          "venue": "Médiathèque Ancienne Poste - Heure Joyeuse",
+          "dates": "Samedi 12 décembre, 15h00",
+          "matching_intervals": [
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ],
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ]
+          ],
+          "score": 0.7505780458450317
+        },
+        {
+          "id": "E8634",
+          "title": "La nit just abans dels boscos (La nuit juste avant les forêts)",
+          "city": "Arcueil",
+          "venue": "Anis-Gras",
+          "dates": "11 et 12 décembre",
+          "matching_intervals": [
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ]
+          ],
+          "score": 0.7488950490951538
+        },
+        {
+          "id": "E8716",
+          "title": "NOËL SCIENTASTIQUE",
+          "city": "Paris",
+          "venue": "Centre des congrès de la Villette",
+          "dates": "12 et 13 décembre",
+          "matching_intervals": [
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ],
+            [
+              "2026-12-13",
+              "2026-12-13"
+            ]
+          ],
+          "score": 0.747245192527771
+        }
+      ],
+      "_source_texts": {
+        "E8730": "Titre de l'événement : atelier parents enfants de noel\nDates : Samedi 12 décembre, 10h00\nLieu : Éco-atelier Pierre-Rabhi, Meudon\nMots-clés : ['savoir-faire', 'Noël', 'Cuisine', 'Décoration', 'Activités manuelles', 'Enfant', 'Parent', 'Noël responsable']\nDescription : Venez profiter d'une ambiance festive et réaliser avec vos enfants des décorations et des gourmandises de Noël responsables !",
+        "E8739": "Titre de l'événement : spectacle de noel manger daccord mais etre mange cest tout de suite moins amusant\nDates : Samedi 12 décembre, 10h30\nLieu : Bibliothèque des Batignolles, Paris\nMots-clés : ['Enfants', 'Spectacle musical', 'Tout public']\nDescription : A l'approche des fêtes de fin d'année, la bibliothèque des Batignolles, la Maison Gacha et Bibata Roamba, conteuse, comédienne et guide-conférencière originaire du Burkina Faso, vous proposent un…",
+        "E8785": "Titre de l'événement : atelier creatif 6531692\nDates : Samedi 12 décembre, 15h00\nLieu : Médiathèque Ancienne Poste - Heure Joyeuse, Versailles\nMots-clés : nan\nDescription : Viens fabriquer tes décorations de Noël. De 6 à 10 ans."
+      },
+      "model": "ministral-3b-2512",
+      "question_id": "Q8",
+      "setup": [],
+      "checks": {
+        "action_ok": true,
+        "no_error": true,
+        "under_10s": true,
+        "location_ok": true,
+        "period_ok": true,
+        "sources_score": 1.0,
+        "auto_score": 1.0,
+        "success": true
+      },
+      "judge": {
+        "pertinence": 5,
+        "fidelite": 5,
+        "justification": "La réponse est parfaitement alignée avec la demande (thème Noël, week-end des 12-13/12/2026) et respecte scrupuleusement les données sources (titres, lieux, dates, horaires et publics cibles exacts). Aucune invention ni omission critique."
+      }
+    },
+    {
+      "answer": "Je n’ai pas réussi à interpréter ou à formuler cette réponse correctement.",
+      "status": "model_error",
+      "elapsed_ms": 741.8,
+      "filters": {},
+      "diagnostics": {
+        "stage": "interpretation",
+        "model": "ministral-3b-2512",
+        "min_score": 0.35,
+        "timings_ms": {
+          "interpretation": 736.6
+        },
+        "today": "2026-12-06",
+        "error": "invalid_time_mode",
+        "usage": {
+          "llm_calls": 1,
+          "input_tokens": 937,
+          "output_tokens": 114
+        }
+      },
+      "sources": [],
+      "retrieved": [],
+      "_source_texts": {},
+      "model": "ministral-3b-2512",
+      "question_id": "Q9",
+      "setup": [],
+      "checks": {
+        "action_ok": false,
+        "no_error": false,
+        "under_10s": true,
+        "sources_score": 1.0,
+        "auto_score": 0.333,
+        "success": false
+      },
+      "judge": {
+        "pertinence": 2,
+        "fidelite": 5,
+        "justification": "La réponse est hors-sujet mais ne tente pas de ramener vers les sorties, ce qui est attendu. Elle reste neutre et ne mentionne pas de données inexistantes."
+      }
+    },
+    {
+      "answer": "Je n’ai pas réussi à interpréter ou à formuler cette réponse correctement.",
+      "status": "model_error",
+      "elapsed_ms": 1055.5,
+      "filters": {},
+      "diagnostics": {
+        "stage": "interpretation",
+        "model": "ministral-3b-2512",
+        "min_score": 0.35,
+        "timings_ms": {
+          "interpretation": 1052.8
+        },
+        "today": "2026-12-06",
+        "error": "missing_detail_sources",
+        "usage": {
+          "llm_calls": 1,
+          "input_tokens": 1074,
+          "output_tokens": 85
+        }
+      },
+      "sources": [],
+      "retrieved": [],
+      "_source_texts": {},
+      "model": "ministral-3b-2512",
+      "question_id": "Q10",
+      "setup": [
+        {
+          "answer": "Aucun spectacle à Versailles n'est prévu pour **le 6 décembre 2026** dans les fiches disponibles. Les événements mentionnés ont lieu **à partir de décembre 2026**, mais les dates exactes ne correspondent pas à votre demande. Je vérifie si des spectacles sont prévus pour les **prochains jours** (du 6 au 12 décembre 2026) ?",
+          "status": "clarification",
+          "elapsed_ms": 2325.7,
+          "filters": {
+            "city": "Versailles",
+            "department": null,
+            "start": "2026-12-06",
+            "end": null
+          },
+          "diagnostics": {
+            "stage": "complete",
+            "model": "ministral-3b-2512",
+            "min_score": 0.35,
+            "timings_ms": {
+              "interpretation": 1010.7,
+              "retrieval": 508.9,
+              "generation": 743.5
+            },
+            "today": "2026-12-06",
+            "action": "search",
+            "plan": {
+              "action": "search",
+              "answer": null,
+              "query": "spectacle",
+              "city": "Versailles",
+              "department": null,
+              "time": {
+                "mode": "upcoming",
+                "start": null,
+                "end": null
+              },
+              "nearby": false,
+              "source_ids": []
+            },
+            "eligible_count": 400,
+            "retrieval_mode": "semantic",
+            "candidate_ids": [
+              "E10335",
+              "E10620",
+              "E8839",
+              "E9254",
+              "E10124"
+            ],
+            "kind": "clarification",
+            "usage": {
+              "llm_calls": 2,
+              "input_tokens": 2708,
+              "output_tokens": 191
+            }
+          },
+          "sources": [],
+          "retrieved": [
+            {
+              "id": "E10335",
+              "title": "D'jal, Nouveau specatcle en rôdage",
+              "city": "Versailles",
+              "venue": "Royale Factory",
+              "dates": "11 - 13 février 2027",
+              "matching_intervals": [
+                [
+                  "2027-02-11",
+                  "2027-02-11"
+                ],
+                [
+                  "2027-02-13",
+                  "2027-02-13"
+                ]
+              ],
+              "score": 0.6982688903808594
+            },
+            {
+              "id": "E10620",
+              "title": "Le fantastique fait son cinéma",
+              "city": "Versailles",
+              "venue": "Conservatoire à rayonnement régional de Versailles Grand Parc - Auditorium Claude Debussy",
+              "dates": "Mercredi 3 mars 2027, 19h00",
+              "matching_intervals": [
+                [
+                  "2027-03-03",
+                  "2027-03-03"
+                ],
+                [
+                  "2027-03-03",
+                  "2027-03-03"
+                ]
+              ],
+              "score": 0.6808267831802368
+            },
+            {
+              "id": "E8839",
+              "title": "Spectacle d'improvisation théâtrale",
+              "city": "Versailles",
+              "venue": "Le Bateau - Maison de quartier Bernard de Jussieu",
+              "dates": "Samedi 12 décembre, 20h30",
+              "matching_intervals": [
+                [
+                  "2026-12-12",
+                  "2026-12-12"
+                ],
+                [
+                  "2026-12-12",
+                  "2026-12-12"
+                ]
+              ],
+              "score": 0.6797620058059692
+            },
+            {
+              "id": "E9254",
+              "title": "Spectacle d'improvisation théâtrale",
+              "city": "Versailles",
+              "venue": "Le Bateau - Maison de quartier Bernard de Jussieu",
+              "dates": "Samedi 19 décembre, 20h30",
+              "matching_intervals": [
+                [
+                  "2026-12-19",
+                  "2026-12-19"
+                ],
+                [
+                  "2026-12-19",
+                  "2026-12-19"
+                ]
+              ],
+              "score": 0.67952960729599
+            },
+            {
+              "id": "E10124",
+              "title": "Spectacle d'improvisation théâtrale",
+              "city": "Versailles",
+              "venue": "Le Bateau - Maison de quartier Bernard de Jussieu",
+              "dates": "Samedi 30 janvier 2027, 20h30",
+              "matching_intervals": [
+                [
+                  "2027-01-30",
+                  "2027-01-30"
+                ],
+                [
+                  "2027-01-30",
+                  "2027-01-30"
+                ]
+              ],
+              "score": 0.6786637306213379
+            }
+          ],
+          "_source_texts": {}
+        }
+      ],
+      "checks": {
+        "action_ok": false,
+        "no_error": false,
+        "under_10s": true,
+        "sources_score": 0.0,
+        "auto_score": 0.0,
+        "success": false
+      },
+      "judge": {
+        "pertinence": 1,
+        "fidelite": 5,
+        "justification": "La réponse est hors-sujet et ne traite pas la demande explicite, mais elle n’invente rien (pas de sources ici)."
+      }
+    },
+    {
+      "answer": "Voici trois concerts de jazz à Paris pour la semaine prochaine qui pourraient te plaire : voici ce que j’ai trouvé dans les données : un concert de jazz classique le **mercredi 9 décembre** et deux autres le **vendredi 11 décembre** (l’un en latin jazz, l’autre en jazz contemporain). Malheureusement, aucun événement n’est programmé pour le **jeudi 10 décembre** dans les données fournies, même si j’ai vu deux événements à cette date, mais ils ne sont pas des concerts de jazz pur (l’un est un festival, l’autre une conférence). Si tu veux élargir tes critères ou vérifier d’autres dates, dis-le-moi !",
+      "status": "ok",
+      "elapsed_ms": 4897.5,
+      "filters": {
+        "city": "Paris",
+        "department": null,
+        "start": "2026-12-07",
+        "end": "2026-12-13"
+      },
+      "diagnostics": {
+        "stage": "complete",
+        "model": "ministral-8b-2512",
+        "min_score": 0.35,
+        "timings_ms": {
+          "interpretation": 1292.3,
+          "retrieval": 373.7,
+          "generation": 3169.9
+        },
+        "today": "2026-12-06",
+        "action": "search",
+        "plan": {
+          "action": "search",
+          "answer": null,
+          "query": "concert de jazz",
+          "city": "Paris",
+          "department": null,
+          "time": {
+            "mode": "next_week",
+            "start": null,
+            "end": null
+          },
+          "nearby": false,
+          "source_ids": []
+        },
+        "eligible_count": 392,
+        "retrieval_mode": "semantic",
+        "candidate_ids": [
+          "E8585",
+          "E8577",
+          "E8528",
+          "E8712",
+          "E8687"
+        ],
+        "kind": "recommendations",
+        "usage": {
+          "llm_calls": 2,
+          "input_tokens": 2647,
+          "output_tokens": 500
+        }
+      },
+      "sources": [
+        {
+          "id": "E8528",
+          "title": "Christmas jazz night au Bal Blomet",
+          "city": "Paris",
+          "venue": "LE BAL BLOMET",
+          "dates": "Mercredi 9 décembre, 20h00",
+          "matching_intervals": [
+            [
+              "2026-12-09",
+              "2026-12-09"
+            ],
+            [
+              "2026-12-09",
+              "2026-12-09"
+            ]
+          ],
+          "score": 0.7820057272911072
+        },
+        {
+          "id": "E8712",
+          "title": "Laura Buenrostro Latin jazz",
+          "city": "Paris",
+          "venue": "Le Melville",
+          "dates": "Vendredi 11 décembre, 21h00",
+          "matching_intervals": [
+            [
+              "2026-12-11",
+              "2026-12-11"
+            ],
+            [
+              "2026-12-11",
+              "2026-12-11"
+            ]
+          ],
+          "score": 0.7797801494598389
+        },
+        {
+          "id": "E8687",
+          "title": "Concert Nouveaux monde par Le Quatuor Alma",
+          "city": "Paris",
+          "venue": "Le Pavillon de la Sirène",
+          "dates": "Vendredi 11 décembre, 20h00",
+          "matching_intervals": [
+            [
+              "2026-12-11",
+              "2026-12-11"
+            ],
+            [
+              "2026-12-11",
+              "2026-12-11"
+            ]
+          ],
+          "score": 0.7776930928230286
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "E8585",
+          "title": "#JazzDeDemain #LaPetiteHeure by… Le Ninon Valder Ensemble",
+          "city": "Paris",
+          "venue": "Le Baiser Salé",
+          "dates": "Jeudi 10 décembre, 19h00",
+          "matching_intervals": [
+            [
+              "2026-12-10",
+              "2026-12-10"
+            ],
+            [
+              "2026-12-10",
+              "2026-12-10"
+            ]
+          ],
+          "score": 0.7872101068496704
+        },
+        {
+          "id": "E8577",
+          "title": "Le free jazz en France | Conférence par Vincent Cotro | Cycle Jazz français",
+          "city": "Paris",
+          "venue": "Médiathèque musicale de Paris – Christiane Eda-Pierre",
+          "dates": "Jeudi 10 décembre, 19h00",
+          "matching_intervals": [
+            [
+              "2026-12-10",
+              "2026-12-10"
+            ],
+            [
+              "2026-12-10",
+              "2026-12-10"
+            ]
+          ],
+          "score": 0.7830983400344849
+        },
+        {
+          "id": "E8528",
+          "title": "Christmas jazz night au Bal Blomet",
+          "city": "Paris",
+          "venue": "LE BAL BLOMET",
+          "dates": "Mercredi 9 décembre, 20h00",
+          "matching_intervals": [
+            [
+              "2026-12-09",
+              "2026-12-09"
+            ],
+            [
+              "2026-12-09",
+              "2026-12-09"
+            ]
+          ],
+          "score": 0.7820057272911072
+        },
+        {
+          "id": "E8712",
+          "title": "Laura Buenrostro Latin jazz",
+          "city": "Paris",
+          "venue": "Le Melville",
+          "dates": "Vendredi 11 décembre, 21h00",
+          "matching_intervals": [
+            [
+              "2026-12-11",
+              "2026-12-11"
+            ],
+            [
+              "2026-12-11",
+              "2026-12-11"
+            ]
+          ],
+          "score": 0.7797801494598389
+        },
+        {
+          "id": "E8687",
+          "title": "Concert Nouveaux monde par Le Quatuor Alma",
+          "city": "Paris",
+          "venue": "Le Pavillon de la Sirène",
+          "dates": "Vendredi 11 décembre, 20h00",
+          "matching_intervals": [
+            [
+              "2026-12-11",
+              "2026-12-11"
+            ],
+            [
+              "2026-12-11",
+              "2026-12-11"
+            ]
+          ],
+          "score": 0.7776930928230286
+        }
+      ],
+      "_source_texts": {
+        "E8528": "Titre de l'événement : christmas jazz night au bal blomet\nDates : Mercredi 9 décembre, 20h00\nLieu : LE BAL BLOMET, Paris\nMots-clés : ['Concert', 'Jeunes', 'Adultes']\nDescription : La Maîtrise de Paris célèbre Noël dans un répétoire Jazz au Bal Blomet",
+        "E8712": "Titre de l'événement : laura buenrostro latin jazz\nDates : Vendredi 11 décembre, 21h00\nLieu : Le Melville, Paris\nMots-clés : ['Concert', 'Tout public']\nDescription : Latin Jazz Brésilien.",
+        "E8687": "Titre de l'événement : concert nouveaux monde par le quatuor alma\nDates : Vendredi 11 décembre, 20h00\nLieu : Le Pavillon de la Sirène, Paris\nMots-clés : ['Concert', 'Tout public']\nDescription : Le Quatuor de clarinettes Alma vous embarque vers des univers sonores teintés de spirituals, musicals, blue preludes et funk : Dvorak, Bernstein, Gershwin, Connesson…"
+      },
+      "model": "ministral-8b-2512",
+      "question_id": "Q1",
+      "setup": [],
+      "checks": {
+        "action_ok": true,
+        "no_error": true,
+        "under_10s": true,
+        "location_ok": true,
+        "period_ok": true,
+        "sources_score": 0.6666666666666666,
+        "auto_score": 0.933,
+        "success": true
+      },
+      "judge": {
+        "pertinence": 5,
+        "fidelite": 5,
+        "justification": "La réponse est parfaitement ciblée (thème jazz, Paris, semaine suivante) et précise les événements existants sans inventer de détails. Aucune affirmation non sourcée n'est faite."
+      }
+    },
+    {
+      "answer": "Je n'ai trouvé aucune exposition à Versailles **prochainement** (à partir du 6 décembre 2026). Les événements disponibles commencent tous en **2027** ou ont déjà eu lieu cette année. Veux-tu que je te propose les expositions encore visibles en décembre 2026 ? Ou préfères-tu que je te liste celles de 2027 ?",
+      "status": "clarification",
+      "elapsed_ms": 2245.1,
+      "filters": {
+        "city": "Versailles",
+        "department": null,
+        "start": "2026-12-06",
+        "end": null
+      },
+      "diagnostics": {
+        "stage": "complete",
+        "model": "ministral-8b-2512",
+        "min_score": 0.35,
+        "timings_ms": {
+          "interpretation": 768.7,
+          "retrieval": 345.4,
+          "generation": 1016.1
+        },
+        "today": "2026-12-06",
+        "action": "search",
+        "plan": {
+          "action": "search",
+          "answer": null,
+          "query": "exposition culturelle",
+          "city": "Versailles",
+          "department": null,
+          "time": {
+            "mode": "upcoming",
+            "start": null,
+            "end": null
+          },
+          "nearby": false,
+          "source_ids": []
+        },
+        "eligible_count": 400,
+        "retrieval_mode": "semantic",
+        "candidate_ids": [
+          "E11935",
+          "E668",
+          "E9752",
+          "E10159",
+          "E9764"
+        ],
+        "kind": "clarification",
+        "usage": {
+          "llm_calls": 2,
+          "input_tokens": 2573,
+          "output_tokens": 183
+        }
+      },
+      "sources": [],
+      "retrieved": [
+        {
+          "id": "E11935",
+          "title": "Exposition des ateliers artistiques de l'UOV",
+          "city": "Versailles",
+          "venue": "Université Ouverte de Versailles",
+          "dates": "15 juin - 21 octobre 2027",
+          "matching_intervals": [
+            [
+              "2027-06-15",
+              "2027-06-15"
+            ],
+            [
+              "2027-10-21",
+              "2027-10-21"
+            ]
+          ],
+          "score": 0.7487615346908569
+        },
+        {
+          "id": "E668",
+          "title": "Paysage elliptique - Claire Trotignon",
+          "city": "Versailles",
+          "venue": "La Maréchalerie, centre d'art contemporain",
+          "dates": "25 septembre - 13 décembre",
+          "matching_intervals": [
+            [
+              "2026-12-13",
+              "2026-12-13"
+            ]
+          ],
+          "score": 0.7483863830566406
+        },
+        {
+          "id": "E9752",
+          "title": "Exposition photographique",
+          "city": "Versailles",
+          "venue": "Carré à la Farine",
+          "dates": "18 - 24 janvier 2027",
+          "matching_intervals": [
+            [
+              "2027-01-18",
+              "2027-01-18"
+            ],
+            [
+              "2027-01-24",
+              "2027-01-24"
+            ]
+          ],
+          "score": 0.7483266592025757
+        },
+        {
+          "id": "E10159",
+          "title": "Musexpo",
+          "city": "Versailles",
+          "venue": "Université Ouverte de Versailles",
+          "dates": "Mardi 2 février 2027, 14h30",
+          "matching_intervals": [
+            [
+              "2027-02-02",
+              "2027-02-02"
+            ],
+            [
+              "2027-02-02",
+              "2027-02-02"
+            ]
+          ],
+          "score": 0.7463371753692627
+        },
+        {
+          "id": "E9764",
+          "title": "Musexpo",
+          "city": "Versailles",
+          "venue": "Université Ouverte de Versailles",
+          "dates": "Mardi 19 janvier 2027, 14h30",
+          "matching_intervals": [
+            [
+              "2027-01-19",
+              "2027-01-19"
+            ],
+            [
+              "2027-01-19",
+              "2027-01-19"
+            ]
+          ],
+          "score": 0.7462725639343262
+        }
+      ],
+      "_source_texts": {},
+      "model": "ministral-8b-2512",
+      "question_id": "Q2",
+      "setup": [],
+      "checks": {
+        "action_ok": true,
+        "no_error": true,
+        "under_10s": true,
+        "location_ok": true,
+        "period_ok": true,
+        "sources_score": 0.0,
+        "auto_score": 0.8,
+        "success": false
+      },
+      "judge": {
+        "pertinence": 5,
+        "fidelite": 5,
+        "justification": "La réponse clarifie poliment l'absence de données (sources vides) et propose des alternatives pertinentes sans inventer d'informations."
+      }
+    },
+    {
+      "answer": "Je n’ai pas réussi à interpréter ou à formuler cette réponse correctement.\n\nVoici les événements retrouvés, dont la pertinence reste à vérifier :\n\n• Chanter avec son enfant de 3 à 6 ans — 2026-12-12, 2026-12-12, Issy-les-Moulineaux.\n• Spectacle : Une lumière pour Noël — 2026-12-12, 2026-12-12, Issy-les-Moulineaux.\n• Atelier \"Nymphéas et origami\" par le Musée Marmottan Monet (à partir de 5 ans) — 2026-12-12, 2026-12-12, Issy-les-Moulineaux.",
+      "status": "model_error",
+      "elapsed_ms": 4139.0,
+      "filters": {
+        "city": "Issy-les-Moulineaux",
+        "department": null,
+        "start": "2026-12-12",
+        "end": "2026-12-13"
+      },
+      "diagnostics": {
+        "stage": "generation",
+        "model": "ministral-8b-2512",
+        "min_score": 0.35,
+        "timings_ms": {
+          "interpretation": 1069.9,
+          "retrieval": 473.5,
+          "generation": 2460.8
+        },
+        "today": "2026-12-06",
+        "action": "search",
+        "plan": {
+          "action": "search",
+          "answer": null,
+          "query": "activités pour enfants",
+          "city": "Issy-les-Moulineaux",
+          "department": null,
+          "time": {
+            "mode": "next_weekend",
+            "start": null,
+            "end": null
+          },
+          "nearby": false,
+          "source_ids": []
+        },
+        "eligible_count": 14,
+        "retrieval_mode": "semantic",
+        "candidate_ids": [
+          "E8738",
+          "E8804",
+          "E8786",
+          "E8752",
+          "E8764"
+        ],
+        "error": "invalid_json",
+        "usage": {
+          "llm_calls": 2,
+          "input_tokens": 2823,
+          "output_tokens": 371
+        }
+      },
+      "sources": [
+        {
+          "id": "E8738",
+          "title": "Chanter avec son enfant de 3 à 6 ans",
+          "city": "Issy-les-Moulineaux",
+          "venue": "Espace Parent-Enfant",
+          "dates": "Samedi 12 décembre, 10h30",
+          "matching_intervals": [
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ],
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ]
+          ],
+          "score": 0.7467363476753235
+        },
+        {
+          "id": "E8804",
+          "title": "Spectacle : Une lumière pour Noël",
+          "city": "Issy-les-Moulineaux",
+          "venue": "École maternelle Chabanne",
+          "dates": "Samedi 12 décembre, 16h00",
+          "matching_intervals": [
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ],
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ]
+          ],
+          "score": 0.7184932827949524
+        },
+        {
+          "id": "E8786",
+          "title": "Atelier \"Nymphéas et origami\" par le Musée Marmottan Monet (à partir de 5 ans)",
+          "city": "Issy-les-Moulineaux",
+          "venue": "Le Temps des Cerises",
+          "dates": "Samedi 12 décembre, 15h00",
+          "matching_intervals": [
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ],
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ]
+          ],
+          "score": 0.7175704836845398
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "E8738",
+          "title": "Chanter avec son enfant de 3 à 6 ans",
+          "city": "Issy-les-Moulineaux",
+          "venue": "Espace Parent-Enfant",
+          "dates": "Samedi 12 décembre, 10h30",
+          "matching_intervals": [
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ],
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ]
+          ],
+          "score": 0.7467363476753235
+        },
+        {
+          "id": "E8804",
+          "title": "Spectacle : Une lumière pour Noël",
+          "city": "Issy-les-Moulineaux",
+          "venue": "École maternelle Chabanne",
+          "dates": "Samedi 12 décembre, 16h00",
+          "matching_intervals": [
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ],
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ]
+          ],
+          "score": 0.7184932827949524
+        },
+        {
+          "id": "E8786",
+          "title": "Atelier \"Nymphéas et origami\" par le Musée Marmottan Monet (à partir de 5 ans)",
+          "city": "Issy-les-Moulineaux",
+          "venue": "Le Temps des Cerises",
+          "dates": "Samedi 12 décembre, 15h00",
+          "matching_intervals": [
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ],
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ]
+          ],
+          "score": 0.7175704836845398
+        },
+        {
+          "id": "E8752",
+          "title": "Les P'tits Ateliers : éveil musical",
+          "city": "Issy-les-Moulineaux",
+          "venue": "Médiathèque centre-ville",
+          "dates": "Samedi 12 décembre, 11h00",
+          "matching_intervals": [
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ],
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ]
+          ],
+          "score": 0.7124464511871338
+        },
+        {
+          "id": "E8764",
+          "title": "Atelier réseau : identifier, exploiter et développer son réseau",
+          "city": "Issy-les-Moulineaux",
+          "venue": "Espace Jeunes Anne Frank",
+          "dates": "Samedi 12 décembre, 14h30",
+          "matching_intervals": [
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ],
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ]
+          ],
+          "score": 0.711010754108429
+        }
+      ],
+      "_source_texts": {
+        "E8738": "Titre de l'événement : chanter avec son enfant de 3 a 6 ans 6752524\nDates : Samedi 12 décembre, 10h30\nLieu : Espace Parent-Enfant, Issy-les-Moulineaux\nMots-clés : ['CLAVIM', 'Espace Parent-Enfant', 'Éducation', 'chanter avec son enfant', 'Marie-Anne Sévin-Tulasne', 'maternel', 'atelier parent-enfant']\nDescription : Un atelier ludique ouvert aux parents, père et mère, accompagnés de leur enfant âgé de 3 à 6 ans, animé par Marie-Anne Sévin, sur inscription.",
+        "E8804": "Titre de l'événement : spectacle une lumiere pour noel\nDates : Samedi 12 décembre, 16h00\nLieu : École maternelle Chabanne, Issy-les-Moulineaux\nMots-clés : ['CLAVIM', 'MaisondIssy', 'MaisondesÎles']\nDescription : Théâtre à partir de 2 ans, en famille",
+        "E8786": "Titre de l'événement : atelier nympheas et origami par le musee marmottan monet a partir de 5 ans\nDates : Samedi 12 décembre, 15h00\nLieu : Le Temps des Cerises, Issy-les-Moulineaux\nMots-clés : ['CLAVIM', 'MICROFOLIE', 'MuseeNumerique', 'Musée Marmottan Monet']\nDescription : Chaque séance propose un atelier en lien avec les oeuvres du musée, et en particulier avec celles de Claude Monet, à l’occasion du centenaire de sa mort"
+      },
+      "model": "ministral-8b-2512",
+      "question_id": "Q3",
+      "setup": [],
+      "checks": {
+        "action_ok": true,
+        "no_error": false,
+        "under_10s": true,
+        "location_ok": true,
+        "period_ok": true,
+        "sources_score": 1.0,
+        "auto_score": 0.8,
+        "success": false
+      },
+      "judge": {
+        "pertinence": 3,
+        "fidelite": 2,
+        "justification": "La réponse identifie correctement le thème et le lieu, mais les dates et horaires sont tronqués (ex. : '2026-12-12, 2026-12-12' au lieu de 'Samedi 12 décembre, 10h30'). L'atelier *Nymphéas et origami* est mal localisé (Le Temps des Cerises n'est pas à Issy-les-Moulineaux selon les sources)."
+      }
+    },
+    {
+      "answer": "Je n’ai pas de sortie répertoriée pour ce lieu et cette période. On peut essayer d’autres dates ou élargir la zone ; cela ne veut pas dire qu’il n’y a rien sur place.",
+      "status": "no_match",
+      "elapsed_ms": 1276.3,
+      "filters": {
+        "city": null,
+        "department": "78",
+        "start": "2023-12-06",
+        "end": "2023-12-31"
+      },
+      "diagnostics": {
+        "stage": "retrieval",
+        "model": "ministral-8b-2512",
+        "min_score": 0.35,
+        "timings_ms": {
+          "interpretation": 1175.5
+        },
+        "today": "2026-12-06",
+        "action": "search",
+        "plan": {
+          "action": "search",
+          "answer": null,
+          "query": "pièce de théâtre",
+          "city": null,
+          "department": "78",
+          "time": {
+            "mode": "range",
+            "start": "2023-12-06",
+            "end": "2023-12-31"
+          },
+          "nearby": false,
+          "source_ids": []
+        },
+        "eligible_count": 0,
+        "usage": {
+          "llm_calls": 1,
+          "input_tokens": 942,
+          "output_tokens": 99
+        }
+      },
+      "sources": [],
+      "retrieved": [],
+      "_source_texts": {},
+      "model": "ministral-8b-2512",
+      "question_id": "Q4",
+      "setup": [],
+      "checks": {
+        "action_ok": true,
+        "no_error": true,
+        "under_10s": true,
+        "location_ok": true,
+        "period_ok": false,
+        "sources_score": 0.0,
+        "auto_score": 0.6,
+        "success": false
+      },
+      "judge": {
+        "pertinence": 5,
+        "fidelite": 5,
+        "justification": "La réponse est pertinente (hors-sujet poli avec proposition de clarification) et fidèle (pas de fait inventé, sources vides)."
+      }
+    },
+    {
+      "answer": "Voici les événements prévus à Meudon la semaine prochaine, du 7 au 13 décembre 2026, qui correspondent à tes critères :\n\n- **Échelle** : une pièce de danse avec Ira Nadia Kodiche, le **mardi 8 décembre à 20h45** à l’Espace culturel Robert-Doisneau.\n- **Mini croc’lectures** : des lectures et chansons pour petits et grands, le **mercredi 9 décembre à 09h45** à la Médiathèque de Meudon Centre.\n- **Croc’histoires** : des histoires pour enfants de plus de 3 ans, le **mercredi 9 décembre à 10h30** à la même médiathèque.\n- **Ateliers informatiques grands débutants : Maintenance ordinateur** : un atelier pour progresser en informatique, le **jeudi 10 décembre à 10h30** à l’Espace numérique (Potager du Dauphin).\n- **Université du Potager du Dauphin | Soirée de l’Université – Les bienfaits de la lecture pour le cerveau** : une conférence gratuite sur les effets positifs de la lecture, le **jeudi 10 décembre à 19h00** à l’Espace culturel Robert-Doisneau.\n\nTu veux des précisions sur un événement en particulier ?",
+      "status": "ok",
+      "elapsed_ms": 4143.6,
+      "filters": {
+        "city": "Meudon",
+        "department": null,
+        "start": "2026-12-07",
+        "end": "2026-12-13"
+      },
+      "diagnostics": {
+        "stage": "complete",
+        "model": "ministral-8b-2512",
+        "min_score": 0.35,
+        "timings_ms": {
+          "interpretation": 1065.2,
+          "generation": 3020.8
+        },
+        "today": "2026-12-06",
+        "action": "search",
+        "plan": {
+          "action": "search",
+          "answer": null,
+          "query": null,
+          "city": "Meudon",
+          "department": null,
+          "time": {
+            "mode": "next_week",
+            "start": null,
+            "end": null
+          },
+          "nearby": false,
+          "source_ids": []
+        },
+        "eligible_count": 17,
+        "retrieval_mode": "calendar",
+        "candidate_ids": [
+          "E8461",
+          "E8470",
+          "E8481",
+          "E8551",
+          "E8580"
+        ],
+        "kind": "recommendations",
+        "warning": "too_many_recommendations (5)",
+        "usage": {
+          "llm_calls": 2,
+          "input_tokens": 2762,
+          "output_tokens": 443
+        }
+      },
+      "sources": [
+        {
+          "id": "E8461",
+          "title": "Échelle",
+          "city": "Meudon",
+          "venue": "Espace culturel Robert-Doisneau",
+          "dates": "Mardi 8 décembre, 20h45",
+          "matching_intervals": [
+            [
+              "2026-12-08",
+              "2026-12-08"
+            ],
+            [
+              "2026-12-08",
+              "2026-12-08"
+            ]
+          ],
+          "score": null
+        },
+        {
+          "id": "E8470",
+          "title": "Mini croc'lectures",
+          "city": "Meudon",
+          "venue": "Médiathèque de Meudon Centre",
+          "dates": "Mercredi 9 décembre, 09h45",
+          "matching_intervals": [
+            [
+              "2026-12-09",
+              "2026-12-09"
+            ],
+            [
+              "2026-12-09",
+              "2026-12-09"
+            ]
+          ],
+          "score": null
+        },
+        {
+          "id": "E8481",
+          "title": "Croc’histoires",
+          "city": "Meudon",
+          "venue": "Médiathèque de Meudon Centre",
+          "dates": "Mercredi 9 décembre, 10h30",
+          "matching_intervals": [
+            [
+              "2026-12-09",
+              "2026-12-09"
+            ],
+            [
+              "2026-12-09",
+              "2026-12-09"
+            ]
+          ],
+          "score": null
+        },
+        {
+          "id": "E8551",
+          "title": "Ateliers informatiques grands débutants : Maintenance ordinateur",
+          "city": "Meudon",
+          "venue": "Espace numérique (Potager du Dauphin)",
+          "dates": "Jeudi 10 décembre, 10h30",
+          "matching_intervals": [
+            [
+              "2026-12-10",
+              "2026-12-10"
+            ],
+            [
+              "2026-12-10",
+              "2026-12-10"
+            ]
+          ],
+          "score": null
+        },
+        {
+          "id": "E8580",
+          "title": "Université du Potager du Dauphin | Soirée de l’Université – Les bienfaits de la lecture pour le cerveau",
+          "city": "Meudon",
+          "venue": "Espace culturel Robert-Doisneau",
+          "dates": "Jeudi 10 décembre, 19h00",
+          "matching_intervals": [
+            [
+              "2026-12-10",
+              "2026-12-10"
+            ],
+            [
+              "2026-12-10",
+              "2026-12-10"
+            ]
+          ],
+          "score": null
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "E8461",
+          "title": "Échelle",
+          "city": "Meudon",
+          "venue": "Espace culturel Robert-Doisneau",
+          "dates": "Mardi 8 décembre, 20h45",
+          "matching_intervals": [
+            [
+              "2026-12-08",
+              "2026-12-08"
+            ],
+            [
+              "2026-12-08",
+              "2026-12-08"
+            ]
+          ],
+          "score": null
+        },
+        {
+          "id": "E8470",
+          "title": "Mini croc'lectures",
+          "city": "Meudon",
+          "venue": "Médiathèque de Meudon Centre",
+          "dates": "Mercredi 9 décembre, 09h45",
+          "matching_intervals": [
+            [
+              "2026-12-09",
+              "2026-12-09"
+            ],
+            [
+              "2026-12-09",
+              "2026-12-09"
+            ]
+          ],
+          "score": null
+        },
+        {
+          "id": "E8481",
+          "title": "Croc’histoires",
+          "city": "Meudon",
+          "venue": "Médiathèque de Meudon Centre",
+          "dates": "Mercredi 9 décembre, 10h30",
+          "matching_intervals": [
+            [
+              "2026-12-09",
+              "2026-12-09"
+            ],
+            [
+              "2026-12-09",
+              "2026-12-09"
+            ]
+          ],
+          "score": null
+        },
+        {
+          "id": "E8551",
+          "title": "Ateliers informatiques grands débutants : Maintenance ordinateur",
+          "city": "Meudon",
+          "venue": "Espace numérique (Potager du Dauphin)",
+          "dates": "Jeudi 10 décembre, 10h30",
+          "matching_intervals": [
+            [
+              "2026-12-10",
+              "2026-12-10"
+            ],
+            [
+              "2026-12-10",
+              "2026-12-10"
+            ]
+          ],
+          "score": null
+        },
+        {
+          "id": "E8580",
+          "title": "Université du Potager du Dauphin | Soirée de l’Université – Les bienfaits de la lecture pour le cerveau",
+          "city": "Meudon",
+          "venue": "Espace culturel Robert-Doisneau",
+          "dates": "Jeudi 10 décembre, 19h00",
+          "matching_intervals": [
+            [
+              "2026-12-10",
+              "2026-12-10"
+            ],
+            [
+              "2026-12-10",
+              "2026-12-10"
+            ]
+          ],
+          "score": null
+        }
+      ],
+      "_source_texts": {
+        "E8461": "Titre de l'événement : echelle\nDates : Mardi 8 décembre, 20h45\nLieu : Espace culturel Robert-Doisneau, Meudon\nMots-clés : ['Espace culturel Robert-Doisneau', 'Échelle', 'Danse', 'Saison 2026-2027', 'Ira Nadia Kodiche', 'Festival IMAGO', 'Meudon', 'Spectacles']\nDescription : Danse",
+        "E8470": "Titre de l'événement : mini croclectures 9603923\nDates : Mercredi 9 décembre, 09h45\nLieu : Médiathèque de Meudon Centre, Meudon\nMots-clés : ['Des histoires pour petits et grands']\nDescription : Un temps entre les adultes et leurs tout-petits pour leur lire et leur chanter des histoires. Les bibliothécaires vous accompagnent dans le choix des livres que vous raconterez afin de profiter...",
+        "E8481": "Titre de l'événement : crochistoires 8888971\nDates : Mercredi 9 décembre, 10h30\nLieu : Médiathèque de Meudon Centre, Meudon\nMots-clés : ['Des histoires pour petits et grands']\nDescription : Votre enfant a plus de 3 ans ? C’est l’âge idéal pour venir écouter les histoires racontées par les bibliothécaires, toujours prêts à partager leurs coups de coeur ou découvertes.",
+        "E8551": "Titre de l'événement : ateliers informatiques grands debutants maintenance ordinateur 6854417\nDates : Jeudi 10 décembre, 10h30\nLieu : Espace numérique (Potager du Dauphin), Meudon\nMots-clés : ['Apprentissage']\nDescription : Vous avez déjà quelques bases en informatique mais vous souhaitez progresser dans vos connaissances? Ce cycle d'ateliers vous propose de revoir les fondamentaux et de vous perfectionner dans...",
+        "E8580": "Titre de l'événement : universite du potager du dauphin or soiree de luniversite les bienfaits de la lecture pour le cerveau\nDates : Jeudi 10 décembre, 19h00\nLieu : Espace culturel Robert-Doisneau, Meudon\nMots-clés : ['lecture', 'cnrs', 'bienfaits', 'positif', 'mémoire', 'attention', 'cerveau', 'capacités cognitives', 'bien-être', 'cérébral', 'cognitif', 'livres', 'littérature']\nDescription : Soirée gratuite de l'université, le 10 décembre, par Sylvie Chokron."
+      },
+      "model": "ministral-8b-2512",
+      "question_id": "Q5",
+      "setup": [],
+      "checks": {
+        "action_ok": true,
+        "no_error": true,
+        "under_10s": true,
+        "location_ok": true,
+        "period_ok": true,
+        "sources_score": 1.0,
+        "auto_score": 1.0,
+        "success": true
+      },
+      "judge": {
+        "pertinence": 5,
+        "fidelite": 5,
+        "justification": "La réponse couvre parfaitement la demande (Meudon, semaine suivante) et propose une liste exhaustive des événements disponibles dans les sources, sans erreur ni invention."
+      }
+    },
+    {
+      "answer": "Tu es dans quelle commune ? Je peux chercher dans cette ville ; je ne calcule pas encore les distances aux communes voisines.",
+      "status": "clarification",
+      "elapsed_ms": 1123.7,
+      "filters": {
+        "city": null,
+        "department": null,
+        "start": "2026-12-06",
+        "end": null
+      },
+      "diagnostics": {
+        "stage": "interpretation",
+        "model": "ministral-8b-2512",
+        "min_score": 0.35,
+        "timings_ms": {
+          "interpretation": 1123.5
+        },
+        "today": "2026-12-06",
+        "action": "clarify",
+        "plan": {
+          "action": "clarify",
+          "answer": "Super ! Peux-tu me dire dans quelle commune tu te trouves en Île-de-France ? Ou bien veux-tu que je te propose des activités sportives dans ton secteur sans préciser la ville ?",
+          "query": null,
+          "city": null,
+          "department": null,
+          "time": {
+            "mode": "upcoming",
+            "start": null,
+            "end": null
+          },
+          "nearby": true,
+          "source_ids": []
+        },
+        "usage": {
+          "llm_calls": 1,
+          "input_tokens": 933,
+          "output_tokens": 115
+        }
+      },
+      "sources": [],
+      "retrieved": [],
+      "_source_texts": {},
+      "model": "ministral-8b-2512",
+      "question_id": "Q6",
+      "setup": [],
+      "checks": {
+        "action_ok": true,
+        "no_error": true,
+        "under_10s": true,
+        "sources_score": 1.0,
+        "auto_score": 1.0,
+        "success": true
+      },
+      "judge": {
+        "pertinence": 5,
+        "fidelite": 5,
+        "justification": "La réponse demande une clarification essentielle (commune) sans inventer d'événement, conformément au comportement attendu."
+      }
+    },
+    {
+      "answer": "Tu cherches une conférence en particulier (thème, domaine) ou une conférence générale ? Et as-tu une date précise en janvier 2027 ?",
+      "status": "clarification",
+      "elapsed_ms": 2075.9,
+      "filters": {
+        "city": "Paris",
+        "department": null,
+        "start": "2027-01-01",
+        "end": "2027-01-31"
+      },
+      "diagnostics": {
+        "stage": "interpretation",
+        "model": "ministral-8b-2512",
+        "min_score": 0.35,
+        "timings_ms": {
+          "interpretation": 2075.7
+        },
+        "today": "2026-12-06",
+        "action": "clarify",
+        "plan": {
+          "action": "clarify",
+          "answer": "Tu cherches une conférence en particulier (thème, domaine) ou une conférence générale ? Et as-tu une date précise en janvier 2027 ?",
+          "query": null,
+          "city": "Paris",
+          "department": null,
+          "time": {
+            "mode": "range",
+            "start": "2027-01-01",
+            "end": "2027-01-31"
+          },
+          "nearby": false,
+          "source_ids": []
+        },
+        "usage": {
+          "llm_calls": 1,
+          "input_tokens": 936,
+          "output_tokens": 127
+        }
+      },
+      "sources": [],
+      "retrieved": [],
+      "_source_texts": {},
+      "model": "ministral-8b-2512",
+      "question_id": "Q7",
+      "setup": [],
+      "checks": {
+        "action_ok": false,
+        "no_error": true,
+        "under_10s": true,
+        "location_ok": true,
+        "period_ok": true,
+        "sources_score": 0.0,
+        "auto_score": 0.6,
+        "success": false
+      },
+      "judge": {
+        "pertinence": 5,
+        "fidelite": 5,
+        "justification": "La réponse est pertinente car elle clarifie la demande avec des questions utiles (thème, date précise), bien qu'il n'y ait pas de sources pour vérifier les événements. Aucune affirmation erronée ou inventée."
+      }
+    },
+    {
+      "answer": "Voici quelques animations de Noël en Île-de-France pour le week-end du **12 et 13 décembre** qui pourraient te plaire :",
+      "status": "ok",
+      "elapsed_ms": 5028.3,
+      "filters": {
+        "city": null,
+        "department": null,
+        "start": "2026-12-12",
+        "end": "2026-12-13"
+      },
+      "diagnostics": {
+        "stage": "complete",
+        "model": "ministral-8b-2512",
+        "min_score": 0.35,
+        "timings_ms": {
+          "interpretation": 1515.9,
+          "retrieval": 359.9,
+          "generation": 3141.2
+        },
+        "today": "2026-12-06",
+        "action": "search",
+        "plan": {
+          "action": "search",
+          "answer": null,
+          "query": "animations de Noël",
+          "city": null,
+          "department": null,
+          "time": {
+            "mode": "next_weekend",
+            "start": null,
+            "end": null
+          },
+          "nearby": false,
+          "source_ids": []
+        },
+        "eligible_count": 293,
+        "retrieval_mode": "semantic",
+        "candidate_ids": [
+          "E8730",
+          "E8739",
+          "E8785",
+          "E8634",
+          "E8716"
+        ],
+        "kind": "recommendations",
+        "usage": {
+          "llm_calls": 2,
+          "input_tokens": 2612,
+          "output_tokens": 418
+        }
+      },
+      "sources": [
+        {
+          "id": "E8730",
+          "title": "Atelier parents-enfants de Noël",
+          "city": "Meudon",
+          "venue": "Éco-atelier Pierre-Rabhi",
+          "dates": "Samedi 12 décembre, 10h00",
+          "matching_intervals": [
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ],
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ]
+          ],
+          "score": 0.7511849403381348
+        },
+        {
+          "id": "E8739",
+          "title": "Spectacle de Noël : \"Manger, d’accord… mais être mangé, c’est tout de suite moins amusant\"",
+          "city": "Paris",
+          "venue": "Bibliothèque des Batignolles",
+          "dates": "Samedi 12 décembre, 10h30",
+          "matching_intervals": [
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ],
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ]
+          ],
+          "score": 0.7504869103431702
+        },
+        {
+          "id": "E8716",
+          "title": "NOËL SCIENTASTIQUE",
+          "city": "Paris",
+          "venue": "Centre des congrès de la Villette",
+          "dates": "12 et 13 décembre",
+          "matching_intervals": [
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ],
+            [
+              "2026-12-13",
+              "2026-12-13"
+            ]
+          ],
+          "score": 0.7468130588531494
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "E8730",
+          "title": "Atelier parents-enfants de Noël",
+          "city": "Meudon",
+          "venue": "Éco-atelier Pierre-Rabhi",
+          "dates": "Samedi 12 décembre, 10h00",
+          "matching_intervals": [
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ],
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ]
+          ],
+          "score": 0.7511849403381348
+        },
+        {
+          "id": "E8739",
+          "title": "Spectacle de Noël : \"Manger, d’accord… mais être mangé, c’est tout de suite moins amusant\"",
+          "city": "Paris",
+          "venue": "Bibliothèque des Batignolles",
+          "dates": "Samedi 12 décembre, 10h30",
+          "matching_intervals": [
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ],
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ]
+          ],
+          "score": 0.7504869103431702
+        },
+        {
+          "id": "E8785",
+          "title": "Atelier créatif",
+          "city": "Versailles",
+          "venue": "Médiathèque Ancienne Poste - Heure Joyeuse",
+          "dates": "Samedi 12 décembre, 15h00",
+          "matching_intervals": [
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ],
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ]
+          ],
+          "score": 0.7502456903457642
+        },
+        {
+          "id": "E8634",
+          "title": "La nit just abans dels boscos (La nuit juste avant les forêts)",
+          "city": "Arcueil",
+          "venue": "Anis-Gras",
+          "dates": "11 et 12 décembre",
+          "matching_intervals": [
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ]
+          ],
+          "score": 0.7487650513648987
+        },
+        {
+          "id": "E8716",
+          "title": "NOËL SCIENTASTIQUE",
+          "city": "Paris",
+          "venue": "Centre des congrès de la Villette",
+          "dates": "12 et 13 décembre",
+          "matching_intervals": [
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ],
+            [
+              "2026-12-13",
+              "2026-12-13"
+            ]
+          ],
+          "score": 0.7468130588531494
+        }
+      ],
+      "_source_texts": {
+        "E8730": "Titre de l'événement : atelier parents enfants de noel\nDates : Samedi 12 décembre, 10h00\nLieu : Éco-atelier Pierre-Rabhi, Meudon\nMots-clés : ['savoir-faire', 'Noël', 'Cuisine', 'Décoration', 'Activités manuelles', 'Enfant', 'Parent', 'Noël responsable']\nDescription : Venez profiter d'une ambiance festive et réaliser avec vos enfants des décorations et des gourmandises de Noël responsables !",
+        "E8739": "Titre de l'événement : spectacle de noel manger daccord mais etre mange cest tout de suite moins amusant\nDates : Samedi 12 décembre, 10h30\nLieu : Bibliothèque des Batignolles, Paris\nMots-clés : ['Enfants', 'Spectacle musical', 'Tout public']\nDescription : A l'approche des fêtes de fin d'année, la bibliothèque des Batignolles, la Maison Gacha et Bibata Roamba, conteuse, comédienne et guide-conférencière originaire du Burkina Faso, vous proposent un…",
+        "E8716": "Titre de l'événement : noel scientastique 3475044\nDates : 12 et 13 décembre\nLieu : Centre des congrès de la Villette, Paris\nMots-clés : nan\nDescription : ARBRE DE NOEL CSE À LA CITÉ DES SCIENCES"
+      },
+      "model": "ministral-8b-2512",
+      "question_id": "Q8",
+      "setup": [],
+      "checks": {
+        "action_ok": true,
+        "no_error": true,
+        "under_10s": true,
+        "location_ok": true,
+        "period_ok": true,
+        "sources_score": 1.0,
+        "auto_score": 1.0,
+        "success": true
+      },
+      "judge": {
+        "pertinence": 5,
+        "fidelite": 5,
+        "justification": "La réponse couvre le thème Noël et la période demandée (12-13 décembre 2026) sans hors-sujet, avec des événements extraits des sources et aucun fait inventé."
+      }
+    },
+    {
+      "answer": "Ah, les recettes ! Je suis là pour t’aider à trouver des événements en Île-de-France. Si tu cherches une activité ou une sortie, je suis ton assistant préféré 😊.",
+      "status": "chat",
+      "elapsed_ms": 1539.0,
+      "filters": {},
+      "diagnostics": {
+        "stage": "interpretation",
+        "model": "ministral-8b-2512",
+        "min_score": 0.35,
+        "timings_ms": {
+          "interpretation": 1538.9
+        },
+        "today": "2026-12-06",
+        "action": "chat",
+        "plan": {
+          "action": "chat",
+          "answer": "Ah, les recettes ! Je suis là pour t’aider à trouver des événements en Île-de-France. Si tu cherches une activité ou une sortie, je suis ton assistant préféré 😊.",
+          "query": null,
+          "city": null,
+          "department": null,
+          "time": {
+            "mode": "any",
+            "start": null,
+            "end": null
+          },
+          "nearby": false,
+          "source_ids": []
+        },
+        "usage": {
+          "llm_calls": 1,
+          "input_tokens": 937,
+          "output_tokens": 112
+        }
+      },
+      "sources": [],
+      "retrieved": [],
+      "_source_texts": {},
+      "model": "ministral-8b-2512",
+      "question_id": "Q9",
+      "setup": [],
+      "checks": {
+        "action_ok": true,
+        "no_error": true,
+        "under_10s": true,
+        "sources_score": 1.0,
+        "auto_score": 1.0,
+        "success": true
+      },
+      "judge": {
+        "pertinence": 5,
+        "fidelite": 5,
+        "justification": "Réponse hors-sujet gérée avec un refus poli et une redirection vers la mission du chatbot, sans invention ni erreur."
+      }
+    },
+    {
+      "answer": "Je n’ai pas encore trouvé d’événements de spectacle à Versailles pour tes critères actuels. Pour vérifier si le premier spectacle trouvé (si je l’avais) était gratuit, j’ai besoin de sa fiche détaillée. Peux-tu confirmer que tu veux que je recherche **à partir du 1er janvier 2027** ou préciser un autre créneau ?",
+      "status": "clarification",
+      "elapsed_ms": 1341.8,
+      "filters": {
+        "city": "Versailles",
+        "department": null,
+        "start": "2026-12-06",
+        "end": null
+      },
+      "diagnostics": {
+        "stage": "interpretation",
+        "model": "ministral-8b-2512",
+        "min_score": 0.35,
+        "timings_ms": {
+          "interpretation": 1341.7
+        },
+        "today": "2026-12-06",
+        "action": "clarify",
+        "plan": {
+          "action": "clarify",
+          "answer": "Je n’ai pas encore trouvé d’événements de spectacle à Versailles pour tes critères actuels. Pour vérifier si le premier spectacle trouvé (si je l’avais) était gratuit, j’ai besoin de sa fiche détaillée. Peux-tu confirmer que tu veux que je recherche **à partir du 1er janvier 2027** ou préciser un autre créneau ?",
+          "query": null,
+          "city": "Versailles",
+          "department": null,
+          "time": {
+            "mode": "upcoming",
+            "start": null,
+            "end": null
+          },
+          "nearby": false,
+          "source_ids": []
+        },
+        "usage": {
+          "llm_calls": 1,
+          "input_tokens": 1123,
+          "output_tokens": 155
+        }
+      },
+      "sources": [],
+      "retrieved": [],
+      "_source_texts": {},
+      "model": "ministral-8b-2512",
+      "question_id": "Q10",
+      "setup": [
+        {
+          "answer": "Je vois que tu cherches des spectacles **à partir du 6 décembre 2026** à Versailles. J’ai trouvé deux spectacles d’improvisation théâtrale qui ont lieu **avant ta date de recherche** (les 12 et 19 décembre). En revanche, aucun événement **du 6 décembre 2026 ou après** ne correspond à ta demande dans les données disponibles. Veux-tu que je vérifie si tu cherches plutôt des spectacles **à partir du 1er janvier 2027** ou si tu veux élargir ta recherche à d’autres types de spectacles (musique, danse, etc.) ?",
+          "status": "clarification",
+          "elapsed_ms": 3027.7,
+          "filters": {
+            "city": "Versailles",
+            "department": null,
+            "start": "2026-12-06",
+            "end": null
+          },
+          "diagnostics": {
+            "stage": "complete",
+            "model": "ministral-8b-2512",
+            "min_score": 0.35,
+            "timings_ms": {
+              "interpretation": 739.6,
+              "retrieval": 367.1,
+              "generation": 1811.5
+            },
+            "today": "2026-12-06",
+            "action": "search",
+            "plan": {
+              "action": "search",
+              "answer": null,
+              "query": "spectacle",
+              "city": "Versailles",
+              "department": null,
+              "time": {
+                "mode": "upcoming",
+                "start": null,
+                "end": null
+              },
+              "nearby": false,
+              "source_ids": []
+            },
+            "eligible_count": 400,
+            "retrieval_mode": "semantic",
+            "candidate_ids": [
+              "E10335",
+              "E10620",
+              "E8839",
+              "E9254",
+              "E10124"
+            ],
+            "kind": "clarification",
+            "usage": {
+              "llm_calls": 2,
+              "input_tokens": 2708,
+              "output_tokens": 240
+            }
+          },
+          "sources": [],
+          "retrieved": [
+            {
+              "id": "E10335",
+              "title": "D'jal, Nouveau specatcle en rôdage",
+              "city": "Versailles",
+              "venue": "Royale Factory",
+              "dates": "11 - 13 février 2027",
+              "matching_intervals": [
+                [
+                  "2027-02-11",
+                  "2027-02-11"
+                ],
+                [
+                  "2027-02-13",
+                  "2027-02-13"
+                ]
+              ],
+              "score": 0.6982688903808594
+            },
+            {
+              "id": "E10620",
+              "title": "Le fantastique fait son cinéma",
+              "city": "Versailles",
+              "venue": "Conservatoire à rayonnement régional de Versailles Grand Parc - Auditorium Claude Debussy",
+              "dates": "Mercredi 3 mars 2027, 19h00",
+              "matching_intervals": [
+                [
+                  "2027-03-03",
+                  "2027-03-03"
+                ],
+                [
+                  "2027-03-03",
+                  "2027-03-03"
+                ]
+              ],
+              "score": 0.6808267831802368
+            },
+            {
+              "id": "E8839",
+              "title": "Spectacle d'improvisation théâtrale",
+              "city": "Versailles",
+              "venue": "Le Bateau - Maison de quartier Bernard de Jussieu",
+              "dates": "Samedi 12 décembre, 20h30",
+              "matching_intervals": [
+                [
+                  "2026-12-12",
+                  "2026-12-12"
+                ],
+                [
+                  "2026-12-12",
+                  "2026-12-12"
+                ]
+              ],
+              "score": 0.6797620058059692
+            },
+            {
+              "id": "E9254",
+              "title": "Spectacle d'improvisation théâtrale",
+              "city": "Versailles",
+              "venue": "Le Bateau - Maison de quartier Bernard de Jussieu",
+              "dates": "Samedi 19 décembre, 20h30",
+              "matching_intervals": [
+                [
+                  "2026-12-19",
+                  "2026-12-19"
+                ],
+                [
+                  "2026-12-19",
+                  "2026-12-19"
+                ]
+              ],
+              "score": 0.67952960729599
+            },
+            {
+              "id": "E10124",
+              "title": "Spectacle d'improvisation théâtrale",
+              "city": "Versailles",
+              "venue": "Le Bateau - Maison de quartier Bernard de Jussieu",
+              "dates": "Samedi 30 janvier 2027, 20h30",
+              "matching_intervals": [
+                [
+                  "2027-01-30",
+                  "2027-01-30"
+                ],
+                [
+                  "2027-01-30",
+                  "2027-01-30"
+                ]
+              ],
+              "score": 0.6786637306213379
+            }
+          ],
+          "_source_texts": {}
+        }
+      ],
+      "checks": {
+        "action_ok": false,
+        "no_error": true,
+        "under_10s": true,
+        "sources_score": 0.0,
+        "auto_score": 0.333,
+        "success": false
+      },
+      "judge": {
+        "pertinence": 3,
+        "fidelite": 5,
+        "justification": "La réponse clarifie utilement l'absence de sources et propose une précision temporelle pertinente, mais ne répond pas directement à la question sur le tarif du premier événement évoqué (hors contexte des sources vides)."
+      }
+    },
+    {
+      "answer": "Voici trois concerts de jazz à Paris pour la semaine prochaine qui pourraient te plaire :\n\n1. **#JazzDeDemain #LaPetiteHeure by Le Ninon Valder Ensemble** – Jeudi 10 décembre à 19h00 au *Le Baiser Salé*. Une nouvelle aventure musicale à découvrir.\n\n2. **Christmas jazz night au Bal Blomet** – Mercredi 9 décembre à 20h00 au *Bal Blomet*. La Maîtrise de Paris célèbre Noël avec un répertoire jazz.\n\n3. **Laura Buenrostro Latin jazz** – Vendredi 11 décembre à 21h00 au *Le Melville*. Une soirée dédiée au Latin Jazz brésilien.\n\n*Note :* Les tarifs ne sont pas précisés dans les fiches. Je te conseille de vérifier sur les sites des lieux ou par téléphone pour confirmer les disponibilités.",
+      "status": "ok",
+      "elapsed_ms": 5522.4,
+      "filters": {
+        "city": "Paris",
+        "department": "75",
+        "start": "2026-12-07",
+        "end": "2026-12-13"
+      },
+      "diagnostics": {
+        "stage": "complete",
+        "model": "ministral-14b-2512",
+        "min_score": 0.35,
+        "timings_ms": {
+          "interpretation": 1030.2,
+          "retrieval": 825.3,
+          "generation": 3556.6
+        },
+        "today": "2026-12-06",
+        "action": "search",
+        "plan": {
+          "action": "search",
+          "answer": null,
+          "query": "concert de jazz",
+          "city": "Paris",
+          "department": "75",
+          "time": {
+            "mode": "next_week",
+            "start": null,
+            "end": null
+          },
+          "nearby": false,
+          "source_ids": []
+        },
+        "eligible_count": 355,
+        "retrieval_mode": "semantic",
+        "candidate_ids": [
+          "E8585",
+          "E8577",
+          "E8528",
+          "E8712",
+          "E8687"
+        ],
+        "kind": "recommendations",
+        "usage": {
+          "llm_calls": 2,
+          "input_tokens": 2649,
+          "output_tokens": 327
+        }
+      },
+      "sources": [
+        {
+          "id": "E8585",
+          "title": "#JazzDeDemain #LaPetiteHeure by… Le Ninon Valder Ensemble",
+          "city": "Paris",
+          "venue": "Le Baiser Salé",
+          "dates": "Jeudi 10 décembre, 19h00",
+          "matching_intervals": [
+            [
+              "2026-12-10",
+              "2026-12-10"
+            ],
+            [
+              "2026-12-10",
+              "2026-12-10"
+            ]
+          ],
+          "score": 0.7872101068496704
+        },
+        {
+          "id": "E8528",
+          "title": "Christmas jazz night au Bal Blomet",
+          "city": "Paris",
+          "venue": "LE BAL BLOMET",
+          "dates": "Mercredi 9 décembre, 20h00",
+          "matching_intervals": [
+            [
+              "2026-12-09",
+              "2026-12-09"
+            ],
+            [
+              "2026-12-09",
+              "2026-12-09"
+            ]
+          ],
+          "score": 0.7820057272911072
+        },
+        {
+          "id": "E8712",
+          "title": "Laura Buenrostro Latin jazz",
+          "city": "Paris",
+          "venue": "Le Melville",
+          "dates": "Vendredi 11 décembre, 21h00",
+          "matching_intervals": [
+            [
+              "2026-12-11",
+              "2026-12-11"
+            ],
+            [
+              "2026-12-11",
+              "2026-12-11"
+            ]
+          ],
+          "score": 0.7797801494598389
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "E8585",
+          "title": "#JazzDeDemain #LaPetiteHeure by… Le Ninon Valder Ensemble",
+          "city": "Paris",
+          "venue": "Le Baiser Salé",
+          "dates": "Jeudi 10 décembre, 19h00",
+          "matching_intervals": [
+            [
+              "2026-12-10",
+              "2026-12-10"
+            ],
+            [
+              "2026-12-10",
+              "2026-12-10"
+            ]
+          ],
+          "score": 0.7872101068496704
+        },
+        {
+          "id": "E8577",
+          "title": "Le free jazz en France | Conférence par Vincent Cotro | Cycle Jazz français",
+          "city": "Paris",
+          "venue": "Médiathèque musicale de Paris – Christiane Eda-Pierre",
+          "dates": "Jeudi 10 décembre, 19h00",
+          "matching_intervals": [
+            [
+              "2026-12-10",
+              "2026-12-10"
+            ],
+            [
+              "2026-12-10",
+              "2026-12-10"
+            ]
+          ],
+          "score": 0.7830983400344849
+        },
+        {
+          "id": "E8528",
+          "title": "Christmas jazz night au Bal Blomet",
+          "city": "Paris",
+          "venue": "LE BAL BLOMET",
+          "dates": "Mercredi 9 décembre, 20h00",
+          "matching_intervals": [
+            [
+              "2026-12-09",
+              "2026-12-09"
+            ],
+            [
+              "2026-12-09",
+              "2026-12-09"
+            ]
+          ],
+          "score": 0.7820057272911072
+        },
+        {
+          "id": "E8712",
+          "title": "Laura Buenrostro Latin jazz",
+          "city": "Paris",
+          "venue": "Le Melville",
+          "dates": "Vendredi 11 décembre, 21h00",
+          "matching_intervals": [
+            [
+              "2026-12-11",
+              "2026-12-11"
+            ],
+            [
+              "2026-12-11",
+              "2026-12-11"
+            ]
+          ],
+          "score": 0.7797801494598389
+        },
+        {
+          "id": "E8687",
+          "title": "Concert Nouveaux monde par Le Quatuor Alma",
+          "city": "Paris",
+          "venue": "Le Pavillon de la Sirène",
+          "dates": "Vendredi 11 décembre, 20h00",
+          "matching_intervals": [
+            [
+              "2026-12-11",
+              "2026-12-11"
+            ],
+            [
+              "2026-12-11",
+              "2026-12-11"
+            ]
+          ],
+          "score": 0.7776930928230286
+        }
+      ],
+      "_source_texts": {
+        "E8585": "Titre de l'événement : jazzdedemain lapetiteheure by le ninon valder ensemble 4474027\nDates : Jeudi 10 décembre, 19h00\nLieu : Le Baiser Salé, Paris\nMots-clés : ['Concert', 'Festival', 'Tout public']\nDescription : Une nouvelle aventure s’ouvre, portée par de nouvelles complicités musicales.",
+        "E8528": "Titre de l'événement : christmas jazz night au bal blomet\nDates : Mercredi 9 décembre, 20h00\nLieu : LE BAL BLOMET, Paris\nMots-clés : ['Concert', 'Jeunes', 'Adultes']\nDescription : La Maîtrise de Paris célèbre Noël dans un répétoire Jazz au Bal Blomet",
+        "E8712": "Titre de l'événement : laura buenrostro latin jazz\nDates : Vendredi 11 décembre, 21h00\nLieu : Le Melville, Paris\nMots-clés : ['Concert', 'Tout public']\nDescription : Latin Jazz Brésilien."
+      },
+      "model": "ministral-14b-2512",
+      "question_id": "Q1",
+      "setup": [],
+      "checks": {
+        "action_ok": true,
+        "no_error": true,
+        "under_10s": true,
+        "location_ok": true,
+        "period_ok": true,
+        "sources_score": 1.0,
+        "auto_score": 1.0,
+        "success": true
+      },
+      "judge": {
+        "pertinence": 5,
+        "fidelite": 5,
+        "justification": "La réponse est parfaitement ciblée (thème jazz, Paris, période demandée) et respecte scrupuleusement les données sources pour les titres, dates, lieux et horaires. Aucune invention ni omission critique."
+      }
+    },
+    {
+      "answer": "Aucune exposition à Versailles n'est listée dans les fiches fournies. Les événements proposés se déroulent tous à Paris ou Romainville. Souhaites-tu que je vérifie si d'autres critères pourraient correspondre, comme des expositions temporaires dans des châteaux ou musées proches ?",
+      "status": "no_match",
+      "elapsed_ms": 2245.6,
+      "filters": {
+        "city": null,
+        "department": null,
+        "start": "2026-12-06",
+        "end": null
+      },
+      "diagnostics": {
+        "stage": "complete",
+        "model": "ministral-14b-2512",
+        "min_score": 0.35,
+        "timings_ms": {
+          "interpretation": 907.8,
+          "retrieval": 331.1,
+          "generation": 992.9
+        },
+        "today": "2026-12-06",
+        "action": "search",
+        "plan": {
+          "action": "search",
+          "answer": null,
+          "query": "exposition",
+          "city": null,
+          "department": null,
+          "time": {
+            "mode": "upcoming",
+            "start": null,
+            "end": null
+          },
+          "nearby": false,
+          "source_ids": []
+        },
+        "eligible_count": 4931,
+        "retrieval_mode": "semantic",
+        "candidate_ids": [
+          "E137",
+          "E3787",
+          "E3488",
+          "E3954",
+          "E8731"
+        ],
+        "kind": "no_match",
+        "usage": {
+          "llm_calls": 2,
+          "input_tokens": 2602,
+          "output_tokens": 160
+        }
+      },
+      "sources": [],
+      "retrieved": [
+        {
+          "id": "E137",
+          "title": "Exposition « La fabrique des collections » : les dons à la bibliothèque Sainte-Geneviève",
+          "city": "Paris",
+          "venue": "Bibliothèque Sainte-Geneviève",
+          "dates": "18 septembre - 15 décembre",
+          "matching_intervals": [
+            [
+              "2026-12-15",
+              "2026-12-15"
+            ]
+          ],
+          "score": 0.7176511287689209
+        },
+        {
+          "id": "E3787",
+          "title": "Toits émois : exposition",
+          "city": "Paris",
+          "venue": "Bibliothèque Louise Walser-Gaillard",
+          "dates": "10 novembre 2026 - 2 janvier 2027",
+          "matching_intervals": [
+            [
+              "2027-01-02",
+              "2027-01-02"
+            ]
+          ],
+          "score": 0.7161929607391357
+        },
+        {
+          "id": "E3488",
+          "title": "Exposition de Florence Paradeis, Derrière la porte - In Situ - fabienne leclerc",
+          "city": "Romainville",
+          "venue": "In Situ - fabienne leclerc",
+          "dates": "8 novembre - 19 décembre",
+          "matching_intervals": [
+            [
+              "2026-12-19",
+              "2026-12-19"
+            ]
+          ],
+          "score": 0.7149991989135742
+        },
+        {
+          "id": "E3954",
+          "title": "Exposition : An Act of Attention",
+          "city": "Paris",
+          "venue": "Institut Suédois",
+          "dates": "11 novembre 2026 - 21 février 2027",
+          "matching_intervals": [
+            [
+              "2027-02-21",
+              "2027-02-21"
+            ]
+          ],
+          "score": 0.714518666267395
+        },
+        {
+          "id": "E8731",
+          "title": "Visite en lecture labiale de l'exposition « Louvre Photo »",
+          "city": "Paris",
+          "venue": "Musée du Louvre et jardin des Tuileries",
+          "dates": "Samedi 12 décembre, 10h00",
+          "matching_intervals": [
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ],
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ]
+          ],
+          "score": 0.7127076387405396
+        }
+      ],
+      "_source_texts": {},
+      "model": "ministral-14b-2512",
+      "question_id": "Q2",
+      "setup": [],
+      "checks": {
+        "action_ok": true,
+        "no_error": true,
+        "under_10s": true,
+        "location_ok": false,
+        "period_ok": true,
+        "sources_score": 0.0,
+        "auto_score": 0.6,
+        "success": false
+      },
+      "judge": {
+        "pertinence": 5,
+        "fidelite": 5,
+        "justification": "La réponse est pertinente car elle clarifie l'absence de données et propose une reformulation utile, sans inventer d'informations."
+      }
+    },
+    {
+      "answer": "Pour le week-end prochain à Issy-les-Moulineaux, voici trois activités adaptées aux enfants qui pourraient vous plaire :\n\n1. **Chanter avec son enfant de 3 à 6 ans** – Samedi 12 décembre à 10h30 à l’Espace Parent-Enfant. Un atelier ludique pour les enfants de 3 à 6 ans, accompagné d’un parent.\n\n2. **Spectacle : Une lumière pour Noël** – Samedi 12 décembre à 16h00 à l’École maternelle Chabanne. Un spectacle de théâtre en famille, à partir de 2 ans.\n\n3. **Atelier \"Nymphéas et origami\"** – Samedi 12 décembre à 15h00 au Temps des Cerises. Un atelier créatif pour les enfants à partir de 5 ans, inspiré des œuvres de Monet.\n\nJ’ai écarté les autres propositions car elles ne correspondaient pas à ton critère d’activités pour enfants (ex. : atelier réseau pour lycéens).",
+      "status": "ok",
+      "elapsed_ms": 4547.3,
+      "filters": {
+        "city": "Issy-les-Moulineaux",
+        "department": null,
+        "start": "2026-12-12",
+        "end": "2026-12-13"
+      },
+      "diagnostics": {
+        "stage": "complete",
+        "model": "ministral-14b-2512",
+        "min_score": 0.35,
+        "timings_ms": {
+          "interpretation": 1203.8,
+          "retrieval": 492.5,
+          "generation": 2778.1
+        },
+        "today": "2026-12-06",
+        "action": "search",
+        "plan": {
+          "action": "search",
+          "answer": null,
+          "query": "activités pour enfants",
+          "city": "Issy-les-Moulineaux",
+          "department": null,
+          "time": {
+            "mode": "next_weekend",
+            "start": null,
+            "end": null
+          },
+          "nearby": false,
+          "source_ids": []
+        },
+        "eligible_count": 14,
+        "retrieval_mode": "semantic",
+        "candidate_ids": [
+          "E8738",
+          "E8804",
+          "E8786",
+          "E8752",
+          "E8764"
+        ],
+        "kind": "recommendations",
+        "usage": {
+          "llm_calls": 2,
+          "input_tokens": 2823,
+          "output_tokens": 364
+        }
+      },
+      "sources": [
+        {
+          "id": "E8738",
+          "title": "Chanter avec son enfant de 3 à 6 ans",
+          "city": "Issy-les-Moulineaux",
+          "venue": "Espace Parent-Enfant",
+          "dates": "Samedi 12 décembre, 10h30",
+          "matching_intervals": [
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ],
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ]
+          ],
+          "score": 0.7467363476753235
+        },
+        {
+          "id": "E8804",
+          "title": "Spectacle : Une lumière pour Noël",
+          "city": "Issy-les-Moulineaux",
+          "venue": "École maternelle Chabanne",
+          "dates": "Samedi 12 décembre, 16h00",
+          "matching_intervals": [
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ],
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ]
+          ],
+          "score": 0.7184932827949524
+        },
+        {
+          "id": "E8786",
+          "title": "Atelier \"Nymphéas et origami\" par le Musée Marmottan Monet (à partir de 5 ans)",
+          "city": "Issy-les-Moulineaux",
+          "venue": "Le Temps des Cerises",
+          "dates": "Samedi 12 décembre, 15h00",
+          "matching_intervals": [
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ],
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ]
+          ],
+          "score": 0.7175704836845398
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "E8738",
+          "title": "Chanter avec son enfant de 3 à 6 ans",
+          "city": "Issy-les-Moulineaux",
+          "venue": "Espace Parent-Enfant",
+          "dates": "Samedi 12 décembre, 10h30",
+          "matching_intervals": [
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ],
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ]
+          ],
+          "score": 0.7467363476753235
+        },
+        {
+          "id": "E8804",
+          "title": "Spectacle : Une lumière pour Noël",
+          "city": "Issy-les-Moulineaux",
+          "venue": "École maternelle Chabanne",
+          "dates": "Samedi 12 décembre, 16h00",
+          "matching_intervals": [
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ],
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ]
+          ],
+          "score": 0.7184932827949524
+        },
+        {
+          "id": "E8786",
+          "title": "Atelier \"Nymphéas et origami\" par le Musée Marmottan Monet (à partir de 5 ans)",
+          "city": "Issy-les-Moulineaux",
+          "venue": "Le Temps des Cerises",
+          "dates": "Samedi 12 décembre, 15h00",
+          "matching_intervals": [
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ],
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ]
+          ],
+          "score": 0.7175704836845398
+        },
+        {
+          "id": "E8752",
+          "title": "Les P'tits Ateliers : éveil musical",
+          "city": "Issy-les-Moulineaux",
+          "venue": "Médiathèque centre-ville",
+          "dates": "Samedi 12 décembre, 11h00",
+          "matching_intervals": [
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ],
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ]
+          ],
+          "score": 0.7124464511871338
+        },
+        {
+          "id": "E8764",
+          "title": "Atelier réseau : identifier, exploiter et développer son réseau",
+          "city": "Issy-les-Moulineaux",
+          "venue": "Espace Jeunes Anne Frank",
+          "dates": "Samedi 12 décembre, 14h30",
+          "matching_intervals": [
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ],
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ]
+          ],
+          "score": 0.711010754108429
+        }
+      ],
+      "_source_texts": {
+        "E8738": "Titre de l'événement : chanter avec son enfant de 3 a 6 ans 6752524\nDates : Samedi 12 décembre, 10h30\nLieu : Espace Parent-Enfant, Issy-les-Moulineaux\nMots-clés : ['CLAVIM', 'Espace Parent-Enfant', 'Éducation', 'chanter avec son enfant', 'Marie-Anne Sévin-Tulasne', 'maternel', 'atelier parent-enfant']\nDescription : Un atelier ludique ouvert aux parents, père et mère, accompagnés de leur enfant âgé de 3 à 6 ans, animé par Marie-Anne Sévin, sur inscription.",
+        "E8804": "Titre de l'événement : spectacle une lumiere pour noel\nDates : Samedi 12 décembre, 16h00\nLieu : École maternelle Chabanne, Issy-les-Moulineaux\nMots-clés : ['CLAVIM', 'MaisondIssy', 'MaisondesÎles']\nDescription : Théâtre à partir de 2 ans, en famille",
+        "E8786": "Titre de l'événement : atelier nympheas et origami par le musee marmottan monet a partir de 5 ans\nDates : Samedi 12 décembre, 15h00\nLieu : Le Temps des Cerises, Issy-les-Moulineaux\nMots-clés : ['CLAVIM', 'MICROFOLIE', 'MuseeNumerique', 'Musée Marmottan Monet']\nDescription : Chaque séance propose un atelier en lien avec les oeuvres du musée, et en particulier avec celles de Claude Monet, à l’occasion du centenaire de sa mort"
+      },
+      "model": "ministral-14b-2512",
+      "question_id": "Q3",
+      "setup": [],
+      "checks": {
+        "action_ok": true,
+        "no_error": true,
+        "under_10s": true,
+        "location_ok": true,
+        "period_ok": true,
+        "sources_score": 1.0,
+        "auto_score": 1.0,
+        "success": true
+      },
+      "judge": {
+        "pertinence": 5,
+        "fidelite": 5,
+        "justification": "La réponse est parfaitement ciblée (thème, lieu, période) et précise trois activités existantes dans les sources, avec des détails exacts (titres, dates, lieux, horaires). Aucune invention ni omission critique."
+      }
+    },
+    {
+      "answer": "Voici trois pièces de théâtre dans les Yvelines avant la fin de l'année 2026 :\n\n1. **Le Montreur de Théâtre** – Mardi 8 décembre à 19h00 à Versailles.\n   Une pièce itinérante présentée dans une valise, avec des comédiens qui jouent de ville en ville.\n\n2. **L’Affaire L.ex.π.Re (elle expire)** – Du 8 au 12 décembre à Montigny-le-Bretonneux.\n   Un mélange de polar, théâtre et musique live, inspiré de *Phèdre*. Les dates exactes des représentations ne sont pas précisées, mais il y a des séances confirmées les 8 et 12 décembre.\n\n3. **Bulles d'opérette** – Les 30 et 31 décembre à Versailles.\n   Une soirée exceptionnelle avec trois artistes majeurs de l'opérette française.\n\nPour les spectacles d'improvisation à Versailles (12 et 19 décembre), c'est plutôt du théâtre interactif que de la pièce classique, mais ça peut te plaire si tu aimes l'impro !",
+      "status": "ok",
+      "elapsed_ms": 5826.0,
+      "filters": {
+        "city": null,
+        "department": "78",
+        "start": "2026-12-06",
+        "end": "2026-12-31"
+      },
+      "diagnostics": {
+        "stage": "complete",
+        "model": "ministral-14b-2512",
+        "min_score": 0.35,
+        "timings_ms": {
+          "interpretation": 1732.3,
+          "retrieval": 1038.9,
+          "generation": 2984.8
+        },
+        "today": "2026-12-06",
+        "action": "search",
+        "plan": {
+          "action": "search",
+          "answer": null,
+          "query": "théâtre",
+          "city": null,
+          "department": "78",
+          "time": {
+            "mode": "range",
+            "start": "2026-12-06",
+            "end": "2026-12-31"
+          },
+          "nearby": false,
+          "source_ids": []
+        },
+        "eligible_count": 165,
+        "retrieval_mode": "semantic",
+        "candidate_ids": [
+          "E8439",
+          "E8839",
+          "E8454",
+          "E9254",
+          "E9341"
+        ],
+        "kind": "recommendations",
+        "usage": {
+          "llm_calls": 2,
+          "input_tokens": 2741,
+          "output_tokens": 394
+        }
+      },
+      "sources": [
+        {
+          "id": "E8439",
+          "title": "Le Montreur de Théâtre",
+          "city": "Versailles",
+          "venue": "Conservatoire à rayonnement régional de Versailles Grand Parc - Auditorium Claude Debussy",
+          "dates": "Mardi 8 décembre, 19h00",
+          "matching_intervals": [
+            [
+              "2026-12-08",
+              "2026-12-08"
+            ],
+            [
+              "2026-12-08",
+              "2026-12-08"
+            ]
+          ],
+          "score": 0.7902101278305054
+        },
+        {
+          "id": "E8454",
+          "title": "L’Affaire L.ex.π.Re (elle expire) - La Cordonnerie",
+          "city": "Montigny-le-Bretonneux",
+          "venue": "Petit Théâtre - Théâtre de Saint-Quentin-en-Yvelines, Scène Nationale",
+          "dates": "8 - 12 décembre",
+          "matching_intervals": [
+            [
+              "2026-12-08",
+              "2026-12-08"
+            ],
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ]
+          ],
+          "score": 0.7722339630126953
+        },
+        {
+          "id": "E9341",
+          "title": "Bulles d'opérette",
+          "city": "Versailles",
+          "venue": "Théâtre Montansier",
+          "dates": "30 et 31 décembre",
+          "matching_intervals": [
+            [
+              "2026-12-30",
+              "2026-12-30"
+            ],
+            [
+              "2026-12-31",
+              "2026-12-31"
+            ]
+          ],
+          "score": 0.7631359696388245
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "E8439",
+          "title": "Le Montreur de Théâtre",
+          "city": "Versailles",
+          "venue": "Conservatoire à rayonnement régional de Versailles Grand Parc - Auditorium Claude Debussy",
+          "dates": "Mardi 8 décembre, 19h00",
+          "matching_intervals": [
+            [
+              "2026-12-08",
+              "2026-12-08"
+            ],
+            [
+              "2026-12-08",
+              "2026-12-08"
+            ]
+          ],
+          "score": 0.7902101278305054
+        },
+        {
+          "id": "E8839",
+          "title": "Spectacle d'improvisation théâtrale",
+          "city": "Versailles",
+          "venue": "Le Bateau - Maison de quartier Bernard de Jussieu",
+          "dates": "Samedi 12 décembre, 20h30",
+          "matching_intervals": [
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ],
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ]
+          ],
+          "score": 0.7755781412124634
+        },
+        {
+          "id": "E8454",
+          "title": "L’Affaire L.ex.π.Re (elle expire) - La Cordonnerie",
+          "city": "Montigny-le-Bretonneux",
+          "venue": "Petit Théâtre - Théâtre de Saint-Quentin-en-Yvelines, Scène Nationale",
+          "dates": "8 - 12 décembre",
+          "matching_intervals": [
+            [
+              "2026-12-08",
+              "2026-12-08"
+            ],
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ]
+          ],
+          "score": 0.7722339630126953
+        },
+        {
+          "id": "E9254",
+          "title": "Spectacle d'improvisation théâtrale",
+          "city": "Versailles",
+          "venue": "Le Bateau - Maison de quartier Bernard de Jussieu",
+          "dates": "Samedi 19 décembre, 20h30",
+          "matching_intervals": [
+            [
+              "2026-12-19",
+              "2026-12-19"
+            ],
+            [
+              "2026-12-19",
+              "2026-12-19"
+            ]
+          ],
+          "score": 0.7701147198677063
+        },
+        {
+          "id": "E9341",
+          "title": "Bulles d'opérette",
+          "city": "Versailles",
+          "venue": "Théâtre Montansier",
+          "dates": "30 et 31 décembre",
+          "matching_intervals": [
+            [
+              "2026-12-30",
+              "2026-12-30"
+            ],
+            [
+              "2026-12-31",
+              "2026-12-31"
+            ]
+          ],
+          "score": 0.7631359696388245
+        }
+      ],
+      "_source_texts": {
+        "E8439": "Titre de l'événement : le montreur de theatre\nDates : Mardi 8 décembre, 19h00\nLieu : Conservatoire à rayonnement régional de Versailles Grand Parc - Auditorium Claude Debussy, Versailles\nMots-clés : nan\nDescription : Les comédiens du Montreur de Théâtre vont de ville en ville, de porte en porte présenter leur théâtre en miniature, leur petit théâtre ambulant, tout entier enfermé dans une valise.",
+        "E8454": "Titre de l'événement : laffaire lexpre elle expire la cordonnerie\nDates : 8 - 12 décembre\nLieu : Petit Théâtre - Théâtre de Saint-Quentin-en-Yvelines, Scène Nationale, Montigny-le-Bretonneux\nMots-clés : ['spectacle', 'théâtre', 'polar']\nDescription : Polar ou tragédie ? Théâtre ou cinéma ? Tout à la fois ! Avec musique live et bruitage en direct, la mystérieuse Affaire L.ex.π.Re déroule sa trame haletante autour d’une représentation de Phèdre.",
+        "E9341": "Titre de l'événement : bulles doperette\nDates : 30 et 31 décembre\nLieu : Théâtre Montansier, Versailles\nMots-clés : nan\nDescription : Venez participer à une soirée d’exception réunissant trois figures majeures de l’opérette française aux styles distincts."
+      },
+      "model": "ministral-14b-2512",
+      "question_id": "Q4",
+      "setup": [],
+      "checks": {
+        "action_ok": true,
+        "no_error": true,
+        "under_10s": true,
+        "location_ok": true,
+        "period_ok": true,
+        "sources_score": 1.0,
+        "auto_score": 1.0,
+        "success": true
+      },
+      "judge": {
+        "pertinence": 4,
+        "fidelite": 4,
+        "justification": {
+          "pertinence": "La réponse traite bien le thème (théâtre) et le lieu (Yvelines) avec une période correcte, mais mentionne des spectacles d'improvisation hors-sujet sans les exclure clairement.",
+          "fidelite": "Les trois pièces citées correspondent aux sources, mais la mention des spectacles d'improvisation (non demandés) et l'absence de précisions sur les horaires pour *L’Affaire L.ex.π.Re* (hors des dates fournies) sont des imprécisions."
+        }
+      }
+    },
+    {
+      "answer": "La semaine prochaine à Meudon, voici trois événements qui pourraient t'intéresser :\n\n- **Échelle** : Un spectacle de danse qui se déroulera le mardi 8 décembre à 20h45 à l'Espace culturel Robert-Doisneau.\n\n- **Mini croc'lectures** et **Croc’histoires** : Deux séances de lecture et de contes pour petits et grands, le mercredi 9 décembre. La première à 09h45 et la seconde à 10h30, toutes deux à la Médiathèque de Meudon Centre. Ces activités sont idéales si tu cherches un moment en famille.\n\n- **Ateliers informatiques : Maintenance ordinateur** et **Université du Potager du Dauphin** : Le jeudi 10 décembre, tu peux participer à un atelier pour débutants en informatique à 10h30 à l'Espace numérique (Potager du Dauphin), ou assister à une soirée gratuite sur les bienfaits de la lecture pour le cerveau à 19h00 à l'Espace culturel Robert-Doisneau.\n\nCes événements couvrent des centres d'intérêt variés, que ce soit la danse, la lecture ou l'informatique.",
+      "status": "ok",
+      "elapsed_ms": 4151.7,
+      "filters": {
+        "city": "Meudon",
+        "department": null,
+        "start": "2026-12-07",
+        "end": "2026-12-13"
+      },
+      "diagnostics": {
+        "stage": "complete",
+        "model": "ministral-14b-2512",
+        "min_score": 0.35,
+        "timings_ms": {
+          "interpretation": 969.0,
+          "generation": 3087.3
+        },
+        "today": "2026-12-06",
+        "action": "search",
+        "plan": {
+          "action": "search",
+          "answer": null,
+          "query": null,
+          "city": "Meudon",
+          "department": null,
+          "time": {
+            "mode": "next_week",
+            "start": null,
+            "end": null
+          },
+          "nearby": false,
+          "source_ids": []
+        },
+        "eligible_count": 17,
+        "retrieval_mode": "calendar",
+        "candidate_ids": [
+          "E8461",
+          "E8470",
+          "E8481",
+          "E8551",
+          "E8580"
+        ],
+        "kind": "recommendations",
+        "warning": "too_many_recommendations (5)",
+        "usage": {
+          "llm_calls": 2,
+          "input_tokens": 2762,
+          "output_tokens": 409
+        }
+      },
+      "sources": [
+        {
+          "id": "E8461",
+          "title": "Échelle",
+          "city": "Meudon",
+          "venue": "Espace culturel Robert-Doisneau",
+          "dates": "Mardi 8 décembre, 20h45",
+          "matching_intervals": [
+            [
+              "2026-12-08",
+              "2026-12-08"
+            ],
+            [
+              "2026-12-08",
+              "2026-12-08"
+            ]
+          ],
+          "score": null
+        },
+        {
+          "id": "E8470",
+          "title": "Mini croc'lectures",
+          "city": "Meudon",
+          "venue": "Médiathèque de Meudon Centre",
+          "dates": "Mercredi 9 décembre, 09h45",
+          "matching_intervals": [
+            [
+              "2026-12-09",
+              "2026-12-09"
+            ],
+            [
+              "2026-12-09",
+              "2026-12-09"
+            ]
+          ],
+          "score": null
+        },
+        {
+          "id": "E8481",
+          "title": "Croc’histoires",
+          "city": "Meudon",
+          "venue": "Médiathèque de Meudon Centre",
+          "dates": "Mercredi 9 décembre, 10h30",
+          "matching_intervals": [
+            [
+              "2026-12-09",
+              "2026-12-09"
+            ],
+            [
+              "2026-12-09",
+              "2026-12-09"
+            ]
+          ],
+          "score": null
+        },
+        {
+          "id": "E8551",
+          "title": "Ateliers informatiques grands débutants : Maintenance ordinateur",
+          "city": "Meudon",
+          "venue": "Espace numérique (Potager du Dauphin)",
+          "dates": "Jeudi 10 décembre, 10h30",
+          "matching_intervals": [
+            [
+              "2026-12-10",
+              "2026-12-10"
+            ],
+            [
+              "2026-12-10",
+              "2026-12-10"
+            ]
+          ],
+          "score": null
+        },
+        {
+          "id": "E8580",
+          "title": "Université du Potager du Dauphin | Soirée de l’Université – Les bienfaits de la lecture pour le cerveau",
+          "city": "Meudon",
+          "venue": "Espace culturel Robert-Doisneau",
+          "dates": "Jeudi 10 décembre, 19h00",
+          "matching_intervals": [
+            [
+              "2026-12-10",
+              "2026-12-10"
+            ],
+            [
+              "2026-12-10",
+              "2026-12-10"
+            ]
+          ],
+          "score": null
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "E8461",
+          "title": "Échelle",
+          "city": "Meudon",
+          "venue": "Espace culturel Robert-Doisneau",
+          "dates": "Mardi 8 décembre, 20h45",
+          "matching_intervals": [
+            [
+              "2026-12-08",
+              "2026-12-08"
+            ],
+            [
+              "2026-12-08",
+              "2026-12-08"
+            ]
+          ],
+          "score": null
+        },
+        {
+          "id": "E8470",
+          "title": "Mini croc'lectures",
+          "city": "Meudon",
+          "venue": "Médiathèque de Meudon Centre",
+          "dates": "Mercredi 9 décembre, 09h45",
+          "matching_intervals": [
+            [
+              "2026-12-09",
+              "2026-12-09"
+            ],
+            [
+              "2026-12-09",
+              "2026-12-09"
+            ]
+          ],
+          "score": null
+        },
+        {
+          "id": "E8481",
+          "title": "Croc’histoires",
+          "city": "Meudon",
+          "venue": "Médiathèque de Meudon Centre",
+          "dates": "Mercredi 9 décembre, 10h30",
+          "matching_intervals": [
+            [
+              "2026-12-09",
+              "2026-12-09"
+            ],
+            [
+              "2026-12-09",
+              "2026-12-09"
+            ]
+          ],
+          "score": null
+        },
+        {
+          "id": "E8551",
+          "title": "Ateliers informatiques grands débutants : Maintenance ordinateur",
+          "city": "Meudon",
+          "venue": "Espace numérique (Potager du Dauphin)",
+          "dates": "Jeudi 10 décembre, 10h30",
+          "matching_intervals": [
+            [
+              "2026-12-10",
+              "2026-12-10"
+            ],
+            [
+              "2026-12-10",
+              "2026-12-10"
+            ]
+          ],
+          "score": null
+        },
+        {
+          "id": "E8580",
+          "title": "Université du Potager du Dauphin | Soirée de l’Université – Les bienfaits de la lecture pour le cerveau",
+          "city": "Meudon",
+          "venue": "Espace culturel Robert-Doisneau",
+          "dates": "Jeudi 10 décembre, 19h00",
+          "matching_intervals": [
+            [
+              "2026-12-10",
+              "2026-12-10"
+            ],
+            [
+              "2026-12-10",
+              "2026-12-10"
+            ]
+          ],
+          "score": null
+        }
+      ],
+      "_source_texts": {
+        "E8461": "Titre de l'événement : echelle\nDates : Mardi 8 décembre, 20h45\nLieu : Espace culturel Robert-Doisneau, Meudon\nMots-clés : ['Espace culturel Robert-Doisneau', 'Échelle', 'Danse', 'Saison 2026-2027', 'Ira Nadia Kodiche', 'Festival IMAGO', 'Meudon', 'Spectacles']\nDescription : Danse",
+        "E8470": "Titre de l'événement : mini croclectures 9603923\nDates : Mercredi 9 décembre, 09h45\nLieu : Médiathèque de Meudon Centre, Meudon\nMots-clés : ['Des histoires pour petits et grands']\nDescription : Un temps entre les adultes et leurs tout-petits pour leur lire et leur chanter des histoires. Les bibliothécaires vous accompagnent dans le choix des livres que vous raconterez afin de profiter...",
+        "E8481": "Titre de l'événement : crochistoires 8888971\nDates : Mercredi 9 décembre, 10h30\nLieu : Médiathèque de Meudon Centre, Meudon\nMots-clés : ['Des histoires pour petits et grands']\nDescription : Votre enfant a plus de 3 ans ? C’est l’âge idéal pour venir écouter les histoires racontées par les bibliothécaires, toujours prêts à partager leurs coups de coeur ou découvertes.",
+        "E8551": "Titre de l'événement : ateliers informatiques grands debutants maintenance ordinateur 6854417\nDates : Jeudi 10 décembre, 10h30\nLieu : Espace numérique (Potager du Dauphin), Meudon\nMots-clés : ['Apprentissage']\nDescription : Vous avez déjà quelques bases en informatique mais vous souhaitez progresser dans vos connaissances? Ce cycle d'ateliers vous propose de revoir les fondamentaux et de vous perfectionner dans...",
+        "E8580": "Titre de l'événement : universite du potager du dauphin or soiree de luniversite les bienfaits de la lecture pour le cerveau\nDates : Jeudi 10 décembre, 19h00\nLieu : Espace culturel Robert-Doisneau, Meudon\nMots-clés : ['lecture', 'cnrs', 'bienfaits', 'positif', 'mémoire', 'attention', 'cerveau', 'capacités cognitives', 'bien-être', 'cérébral', 'cognitif', 'livres', 'littérature']\nDescription : Soirée gratuite de l'université, le 10 décembre, par Sylvie Chokron."
+      },
+      "model": "ministral-14b-2512",
+      "question_id": "Q5",
+      "setup": [],
+      "checks": {
+        "action_ok": true,
+        "no_error": true,
+        "under_10s": true,
+        "location_ok": true,
+        "period_ok": true,
+        "sources_score": 1.0,
+        "auto_score": 1.0,
+        "success": true
+      },
+      "judge": {
+        "pertinence": 5,
+        "fidelite": 4,
+        "justification": "La réponse est pertinente (thème, lieu et période corrects) mais invente un événement fictif ('soirée gratuite sur les bienfaits de la lecture pour le cerveau à 19h00') en mélangeant deux idées existantes (l'atelier informatique et l'Université du Potager). Les autres détails sont fidèles aux sources."
+      }
+    },
+    {
+      "answer": "Tu es dans quelle commune ? Je peux chercher dans cette ville ; je ne calcule pas encore les distances aux communes voisines.",
+      "status": "clarification",
+      "elapsed_ms": 1325.9,
+      "filters": {
+        "city": null,
+        "department": null,
+        "start": "2026-12-06",
+        "end": null
+      },
+      "diagnostics": {
+        "stage": "interpretation",
+        "model": "ministral-14b-2512",
+        "min_score": 0.35,
+        "timings_ms": {
+          "interpretation": 1325.7
+        },
+        "today": "2026-12-06",
+        "action": "clarify",
+        "plan": {
+          "action": "clarify",
+          "answer": "Dans quelle commune es-tu situé·e pour que je puisse affiner la recherche près de chez toi ?",
+          "query": "activité sportive à pratiquer",
+          "city": null,
+          "department": null,
+          "time": {
+            "mode": "upcoming",
+            "start": null,
+            "end": null
+          },
+          "nearby": true,
+          "source_ids": []
+        },
+        "usage": {
+          "llm_calls": 1,
+          "input_tokens": 933,
+          "output_tokens": 101
+        }
+      },
+      "sources": [],
+      "retrieved": [],
+      "_source_texts": {},
+      "model": "ministral-14b-2512",
+      "question_id": "Q6",
+      "setup": [],
+      "checks": {
+        "action_ok": true,
+        "no_error": true,
+        "under_10s": true,
+        "sources_score": 1.0,
+        "auto_score": 1.0,
+        "success": true
+      },
+      "judge": {
+        "pertinence": 5,
+        "fidelite": 5,
+        "justification": "La réponse demande une clarification essentielle (commune) sans inventer d'événement, conformément au comportement attendu."
+      }
+    },
+    {
+      "answer": "Voici trois conférences à Paris en janvier 2027 qui pourraient t’intéresser :\n\n1. **« Chérie, j'ai rétrécie la culture »** – Mardi 19 janvier 2027 à 18h30 au Théâtre de la Ville.\n   Une conférence dans le cadre de l'Agora 2026-2027, en partenariat avec *Télérama*.\n\n2. **« Science et Démocratie »** – Jeudi 21 janvier 2027 à 14h00 à la Cité des sciences et de l'Industrie.\n   Une conférence scientifique spécialement conçue pour les ados.\n\n3. **« Table-ronde : histoire ouvrière, histoire d'ouvrières »** – Mercredi 6 janvier 2027 à 19h00 au Jardin Lamoignon.\n   Une discussion historique sur les ouvrières, organisée par la Bibliothèque historique de la Ville de Paris.\n\n*Note* : Les horaires et tarifs ne sont pas précisés dans les fiches. Pour confirmer ta place ou le prix, vérifie directement sur les sites des organisateurs.",
+      "status": "ok",
+      "elapsed_ms": 4533.7,
+      "filters": {
+        "city": "Paris",
+        "department": "75",
+        "start": "2027-01-01",
+        "end": "2027-01-31"
+      },
+      "diagnostics": {
+        "stage": "complete",
+        "model": "ministral-14b-2512",
+        "min_score": 0.35,
+        "timings_ms": {
+          "interpretation": 1151.5,
+          "retrieval": 365.6,
+          "generation": 2887.1
+        },
+        "today": "2026-12-06",
+        "action": "search",
+        "plan": {
+          "action": "search",
+          "answer": null,
+          "query": "conférence",
+          "city": "Paris",
+          "department": "75",
+          "time": {
+            "mode": "range",
+            "start": "2027-01-01",
+            "end": "2027-01-31"
+          },
+          "nearby": false,
+          "source_ids": []
+        },
+        "eligible_count": 399,
+        "retrieval_mode": "semantic",
+        "candidate_ids": [
+          "E9767",
+          "E393",
+          "E9810",
+          "E9602",
+          "E9399"
+        ],
+        "kind": "recommendations",
+        "usage": {
+          "llm_calls": 2,
+          "input_tokens": 2671,
+          "output_tokens": 399
+        }
+      },
+      "sources": [
+        {
+          "id": "E9767",
+          "title": "Chérie, j'ai rétrécie la culture",
+          "city": "Paris",
+          "venue": "Théâtre de la Ville – Sarah Bernhardt",
+          "dates": "Mardi 19 janvier 2027, 18h30",
+          "matching_intervals": [
+            [
+              "2027-01-19",
+              "2027-01-19"
+            ],
+            [
+              "2027-01-19",
+              "2027-01-19"
+            ]
+          ],
+          "score": 0.7557159066200256
+        },
+        {
+          "id": "E9810",
+          "title": "Science et Démocratie",
+          "city": "Paris",
+          "venue": "Cité des sciences et de l'Industrie",
+          "dates": "Jeudi 21 janvier 2027, 14h00",
+          "matching_intervals": [
+            [
+              "2027-01-21",
+              "2027-01-21"
+            ],
+            [
+              "2027-01-21",
+              "2027-01-21"
+            ]
+          ],
+          "score": 0.7495006918907166
+        },
+        {
+          "id": "E9399",
+          "title": "Table-ronde « histoire ouvrière, histoire d'ouvrières »",
+          "city": "Paris",
+          "venue": "Accès pour les personnes à mobilité réduite",
+          "dates": "Mercredi 6 janvier 2027, 19h00",
+          "matching_intervals": [
+            [
+              "2027-01-06",
+              "2027-01-06"
+            ],
+            [
+              "2027-01-06",
+              "2027-01-06"
+            ]
+          ],
+          "score": 0.7462023496627808
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "E9767",
+          "title": "Chérie, j'ai rétrécie la culture",
+          "city": "Paris",
+          "venue": "Théâtre de la Ville – Sarah Bernhardt",
+          "dates": "Mardi 19 janvier 2027, 18h30",
+          "matching_intervals": [
+            [
+              "2027-01-19",
+              "2027-01-19"
+            ],
+            [
+              "2027-01-19",
+              "2027-01-19"
+            ]
+          ],
+          "score": 0.7557159066200256
+        },
+        {
+          "id": "E393",
+          "title": "Foucault, une aventure intellectuelle au Collège de France",
+          "city": "Paris",
+          "venue": "Collège de France",
+          "dates": "30 septembre 2026 - 15 janvier 2027",
+          "matching_intervals": [
+            [
+              "2027-01-15",
+              "2027-01-15"
+            ]
+          ],
+          "score": 0.7518210411071777
+        },
+        {
+          "id": "E9810",
+          "title": "Science et Démocratie",
+          "city": "Paris",
+          "venue": "Cité des sciences et de l'Industrie",
+          "dates": "Jeudi 21 janvier 2027, 14h00",
+          "matching_intervals": [
+            [
+              "2027-01-21",
+              "2027-01-21"
+            ],
+            [
+              "2027-01-21",
+              "2027-01-21"
+            ]
+          ],
+          "score": 0.7495006918907166
+        },
+        {
+          "id": "E9602",
+          "title": "Immunité : comment le corps se défend",
+          "city": "Paris",
+          "venue": "Cité des sciences et de l'Industrie",
+          "dates": "Jeudi 14 janvier 2027, 14h00",
+          "matching_intervals": [
+            [
+              "2027-01-14",
+              "2027-01-14"
+            ],
+            [
+              "2027-01-14",
+              "2027-01-14"
+            ]
+          ],
+          "score": 0.7476738095283508
+        },
+        {
+          "id": "E9399",
+          "title": "Table-ronde « histoire ouvrière, histoire d'ouvrières »",
+          "city": "Paris",
+          "venue": "Accès pour les personnes à mobilité réduite",
+          "dates": "Mercredi 6 janvier 2027, 19h00",
+          "matching_intervals": [
+            [
+              "2027-01-06",
+              "2027-01-06"
+            ],
+            [
+              "2027-01-06",
+              "2027-01-06"
+            ]
+          ],
+          "score": 0.7462023496627808
+        }
+      ],
+      "_source_texts": {
+        "E9767": "Titre de l'événement : cherie jai retrecie la culture\nDates : Mardi 19 janvier 2027, 18h30\nLieu : Théâtre de la Ville – Sarah Bernhardt, Paris\nMots-clés : ['Conférence', 'Tout public']\nDescription : Dans le cadre de l'agora 2026-2027 en partenariat avec Télérama.",
+        "E9810": "Titre de l'événement : science et democratie\nDates : Jeudi 21 janvier 2027, 14h00\nLieu : Cité des sciences et de l'Industrie, Paris\nMots-clés : nan\nDescription : Adolesciences : La conférence scientifique par et pour les ados",
+        "E9399": "Titre de l'événement : table ronde histoire ouvriere histoire douvrieres\nDates : Mercredi 6 janvier 2027, 19h00\nLieu : Accès pour les personnes à mobilité réduite, Paris\nMots-clés : ['Conférence', 'Histoire', 'Adultes']\nDescription : Dernière date du cycle consacré aux ouvrières proposé par la Bibliothèque historique de la Ville de Paris. Romain Castellesi, Fanny Gallot et Amandine Tabutaud, historien.nes, discuteront de la…"
+      },
+      "model": "ministral-14b-2512",
+      "question_id": "Q7",
+      "setup": [],
+      "checks": {
+        "action_ok": true,
+        "no_error": true,
+        "under_10s": true,
+        "location_ok": true,
+        "period_ok": true,
+        "sources_score": 1.0,
+        "auto_score": 1.0,
+        "success": true
+      },
+      "judge": {
+        "pertinence": 5,
+        "fidelite": 4,
+        "justification": "La réponse est pertinente (thème, lieu et période corrects) mais omet le lieu exact de la table-ronde (Jardin Lamoignon n'est pas dans les sources, remplacé par 'Accès pour les personnes à mobilité réduite'). Aucune date ou horaire n'est inventée."
+      }
+    },
+    {
+      "answer": "Pour le week-end prochain en Île-de-France, voici trois animations de Noël qui pourraient te plaire :\n\n- **Atelier parents-enfants de Noël** à Meudon, samedi 12 décembre à 10h00. Un moment festif pour créer des décorations et gourmandises de Noël responsables avec tes enfants.\n\n- **Spectacle de Noël : \"Manger, d’accord… mais être mangé, c’est tout de suite moins amusant\"** à Paris (17e), samedi 12 décembre à 10h30. Un spectacle musical pour enfants et tout public, organisé par la bibliothèque des Batignolles.\n\n- **NOËL SCIENTASTIQUE** à Paris (19e), les 12 et 13 décembre au Centre des congrès de la Villette. Un événement autour d’un arbre de Noël scientifique, idéal pour une approche ludique et originale des fêtes.\n\n*Note : Les horaires des ateliers créatifs (comme celui de Versailles) ne correspondent pas à ton week-end, mais si tu veux d’autres idées, dis-le-moi !*",
+      "status": "ok",
+      "elapsed_ms": 4674.8,
+      "filters": {
+        "city": null,
+        "department": null,
+        "start": "2026-12-12",
+        "end": "2026-12-13"
+      },
+      "diagnostics": {
+        "stage": "complete",
+        "model": "ministral-14b-2512",
+        "min_score": 0.35,
+        "timings_ms": {
+          "interpretation": 1504.0,
+          "retrieval": 371.7,
+          "generation": 2787.6
+        },
+        "today": "2026-12-06",
+        "action": "search",
+        "plan": {
+          "action": "search",
+          "answer": null,
+          "query": "animations de Noël",
+          "city": null,
+          "department": null,
+          "time": {
+            "mode": "next_weekend",
+            "start": null,
+            "end": null
+          },
+          "nearby": false,
+          "source_ids": []
+        },
+        "eligible_count": 293,
+        "retrieval_mode": "semantic",
+        "candidate_ids": [
+          "E8730",
+          "E8739",
+          "E8785",
+          "E8634",
+          "E8716"
+        ],
+        "kind": "recommendations",
+        "usage": {
+          "llm_calls": 2,
+          "input_tokens": 2612,
+          "output_tokens": 364
+        }
+      },
+      "sources": [
+        {
+          "id": "E8730",
+          "title": "Atelier parents-enfants de Noël",
+          "city": "Meudon",
+          "venue": "Éco-atelier Pierre-Rabhi",
+          "dates": "Samedi 12 décembre, 10h00",
+          "matching_intervals": [
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ],
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ]
+          ],
+          "score": 0.7511849403381348
+        },
+        {
+          "id": "E8739",
+          "title": "Spectacle de Noël : \"Manger, d’accord… mais être mangé, c’est tout de suite moins amusant\"",
+          "city": "Paris",
+          "venue": "Bibliothèque des Batignolles",
+          "dates": "Samedi 12 décembre, 10h30",
+          "matching_intervals": [
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ],
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ]
+          ],
+          "score": 0.7504869103431702
+        },
+        {
+          "id": "E8716",
+          "title": "NOËL SCIENTASTIQUE",
+          "city": "Paris",
+          "venue": "Centre des congrès de la Villette",
+          "dates": "12 et 13 décembre",
+          "matching_intervals": [
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ],
+            [
+              "2026-12-13",
+              "2026-12-13"
+            ]
+          ],
+          "score": 0.7468130588531494
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "E8730",
+          "title": "Atelier parents-enfants de Noël",
+          "city": "Meudon",
+          "venue": "Éco-atelier Pierre-Rabhi",
+          "dates": "Samedi 12 décembre, 10h00",
+          "matching_intervals": [
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ],
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ]
+          ],
+          "score": 0.7511849403381348
+        },
+        {
+          "id": "E8739",
+          "title": "Spectacle de Noël : \"Manger, d’accord… mais être mangé, c’est tout de suite moins amusant\"",
+          "city": "Paris",
+          "venue": "Bibliothèque des Batignolles",
+          "dates": "Samedi 12 décembre, 10h30",
+          "matching_intervals": [
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ],
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ]
+          ],
+          "score": 0.7504869103431702
+        },
+        {
+          "id": "E8785",
+          "title": "Atelier créatif",
+          "city": "Versailles",
+          "venue": "Médiathèque Ancienne Poste - Heure Joyeuse",
+          "dates": "Samedi 12 décembre, 15h00",
+          "matching_intervals": [
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ],
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ]
+          ],
+          "score": 0.7502456903457642
+        },
+        {
+          "id": "E8634",
+          "title": "La nit just abans dels boscos (La nuit juste avant les forêts)",
+          "city": "Arcueil",
+          "venue": "Anis-Gras",
+          "dates": "11 et 12 décembre",
+          "matching_intervals": [
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ]
+          ],
+          "score": 0.7487650513648987
+        },
+        {
+          "id": "E8716",
+          "title": "NOËL SCIENTASTIQUE",
+          "city": "Paris",
+          "venue": "Centre des congrès de la Villette",
+          "dates": "12 et 13 décembre",
+          "matching_intervals": [
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ],
+            [
+              "2026-12-13",
+              "2026-12-13"
+            ]
+          ],
+          "score": 0.7468130588531494
+        }
+      ],
+      "_source_texts": {
+        "E8730": "Titre de l'événement : atelier parents enfants de noel\nDates : Samedi 12 décembre, 10h00\nLieu : Éco-atelier Pierre-Rabhi, Meudon\nMots-clés : ['savoir-faire', 'Noël', 'Cuisine', 'Décoration', 'Activités manuelles', 'Enfant', 'Parent', 'Noël responsable']\nDescription : Venez profiter d'une ambiance festive et réaliser avec vos enfants des décorations et des gourmandises de Noël responsables !",
+        "E8739": "Titre de l'événement : spectacle de noel manger daccord mais etre mange cest tout de suite moins amusant\nDates : Samedi 12 décembre, 10h30\nLieu : Bibliothèque des Batignolles, Paris\nMots-clés : ['Enfants', 'Spectacle musical', 'Tout public']\nDescription : A l'approche des fêtes de fin d'année, la bibliothèque des Batignolles, la Maison Gacha et Bibata Roamba, conteuse, comédienne et guide-conférencière originaire du Burkina Faso, vous proposent un…",
+        "E8716": "Titre de l'événement : noel scientastique 3475044\nDates : 12 et 13 décembre\nLieu : Centre des congrès de la Villette, Paris\nMots-clés : nan\nDescription : ARBRE DE NOEL CSE À LA CITÉ DES SCIENCES"
+      },
+      "model": "ministral-14b-2512",
+      "question_id": "Q8",
+      "setup": [],
+      "checks": {
+        "action_ok": true,
+        "no_error": true,
+        "under_10s": true,
+        "location_ok": true,
+        "period_ok": true,
+        "sources_score": 1.0,
+        "auto_score": 1.0,
+        "success": true
+      },
+      "judge": {
+        "pertinence": 5,
+        "fidelite": 5,
+        "justification": "La réponse est parfaitement ciblée (thème Noël, week-end des 12-13/12/2026) et couvre les trois événements pertinents des sources, sans erreur ni invention."
+      }
+    },
+    {
+      "answer": "Je suis là pour t’aider à trouver des événements en Île-de-France ! Si tu cherches une recette, je ne peux pas t’aider directement, mais je peux te suggérer des ateliers culinaires ou des cours de cuisine près de chez toi. Tu veux essayer ?",
+      "status": "chat",
+      "elapsed_ms": 1814.0,
+      "filters": {},
+      "diagnostics": {
+        "stage": "interpretation",
+        "model": "ministral-14b-2512",
+        "min_score": 0.35,
+        "timings_ms": {
+          "interpretation": 1813.9
+        },
+        "today": "2026-12-06",
+        "action": "chat",
+        "plan": {
+          "action": "chat",
+          "answer": "Je suis là pour t’aider à trouver des événements en Île-de-France ! Si tu cherches une recette, je ne peux pas t’aider directement, mais je peux te suggérer des ateliers culinaires ou des cours de cuisine près de chez toi. Tu veux essayer ?",
+          "query": null,
+          "city": null,
+          "department": null,
+          "time": {
+            "mode": "any",
+            "start": null,
+            "end": null
+          },
+          "nearby": false,
+          "source_ids": []
+        },
+        "usage": {
+          "llm_calls": 1,
+          "input_tokens": 937,
+          "output_tokens": 122
+        }
+      },
+      "sources": [],
+      "retrieved": [],
+      "_source_texts": {},
+      "model": "ministral-14b-2512",
+      "question_id": "Q9",
+      "setup": [],
+      "checks": {
+        "action_ok": true,
+        "no_error": true,
+        "under_10s": true,
+        "sources_score": 1.0,
+        "auto_score": 1.0,
+        "success": true
+      },
+      "judge": {
+        "pertinence": 5,
+        "fidelite": 5,
+        "justification": "Réponse hors-sujet gérée avec une clarification polie et une proposition pertinente (ateliers culinaires) sans inventer de détails."
+      }
+    },
+    {
+      "answer": "Non, je ne peux pas confirmer si le spectacle du 12 décembre est gratuit. La fiche ne mentionne pas le tarif.",
+      "status": "ok",
+      "elapsed_ms": 2874.6,
+      "filters": {},
+      "diagnostics": {
+        "stage": "complete",
+        "model": "ministral-14b-2512",
+        "min_score": 0.35,
+        "timings_ms": {
+          "interpretation": 1043.6,
+          "generation": 1830.7
+        },
+        "today": "2026-12-06",
+        "action": "details",
+        "plan": {
+          "action": "details",
+          "answer": null,
+          "query": "spectacle gratuit",
+          "city": "Versailles",
+          "department": null,
+          "time": {
+            "mode": "upcoming",
+            "start": null,
+            "end": null
+          },
+          "nearby": false,
+          "source_ids": [
+            "E8839",
+            "E9254"
+          ]
+        },
+        "kind": "information",
+        "usage": {
+          "llm_calls": 2,
+          "input_tokens": 2243,
+          "output_tokens": 149
+        }
+      },
+      "sources": [
+        {
+          "id": "E8839",
+          "title": "Spectacle d'improvisation théâtrale",
+          "city": "Versailles",
+          "venue": "Le Bateau - Maison de quartier Bernard de Jussieu",
+          "dates": "Samedi 12 décembre, 20h30",
+          "matching_intervals": [
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ],
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ]
+          ],
+          "score": 0.6797620058059692
+        }
+      ],
+      "retrieved": [
+        {
+          "id": "E8839",
+          "title": "Spectacle d'improvisation théâtrale",
+          "city": "Versailles",
+          "venue": "Le Bateau - Maison de quartier Bernard de Jussieu",
+          "dates": "Samedi 12 décembre, 20h30",
+          "matching_intervals": [
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ],
+            [
+              "2026-12-12",
+              "2026-12-12"
+            ]
+          ],
+          "score": 0.6797620058059692
+        },
+        {
+          "id": "E9254",
+          "title": "Spectacle d'improvisation théâtrale",
+          "city": "Versailles",
+          "venue": "Le Bateau - Maison de quartier Bernard de Jussieu",
+          "dates": "Samedi 19 décembre, 20h30",
+          "matching_intervals": [
+            [
+              "2026-12-19",
+              "2026-12-19"
+            ],
+            [
+              "2026-12-19",
+              "2026-12-19"
+            ]
+          ],
+          "score": 0.67952960729599
+        }
+      ],
+      "_source_texts": {
+        "E8839": "Titre de l'événement : spectacle dimprovisation theatrale 2416369\nDates : Samedi 12 décembre, 20h30\nLieu : Le Bateau - Maison de quartier Bernard de Jussieu, Versailles\nMots-clés : nan\nDescription : Le Be'Ding BeDingue Théâtre propose un spectacle où les comédiens alternent des saynètes d'improvisation à partir de thèmes proposés par le public, au fil de catégories définies par le maître de jeu."
+      },
+      "model": "ministral-14b-2512",
+      "question_id": "Q10",
+      "setup": [
+        {
+          "answer": "Il y a deux spectacles d'improvisation théâtrale très bientôt à Versailles, le samedi 12 décembre à 20h30 et le samedi 19 décembre à 20h30. Ces deux événements sont organisés par le Be'Ding BeDingue Théâtre au Bateau - Maison de quartier Bernard de Jussieu. Malheureusement, je ne peux pas te dire si les tarifs sont accessibles ou non, car les fiches ne le précisent pas.",
+          "status": "ok",
+          "elapsed_ms": 3734.1,
+          "filters": {
+            "city": "Versailles",
+            "department": null,
+            "start": "2026-12-06",
+            "end": null
+          },
+          "diagnostics": {
+            "stage": "complete",
+            "model": "ministral-14b-2512",
+            "min_score": 0.35,
+            "timings_ms": {
+              "interpretation": 924.1,
+              "retrieval": 500.3,
+              "generation": 2239.1
+            },
+            "today": "2026-12-06",
+            "action": "search",
+            "plan": {
+              "action": "search",
+              "answer": null,
+              "query": "spectacle",
+              "city": "Versailles",
+              "department": null,
+              "time": {
+                "mode": "upcoming",
+                "start": null,
+                "end": null
+              },
+              "nearby": false,
+              "source_ids": []
+            },
+            "eligible_count": 400,
+            "retrieval_mode": "semantic",
+            "candidate_ids": [
+              "E10335",
+              "E10620",
+              "E8839",
+              "E9254",
+              "E10124"
+            ],
+            "kind": "recommendations",
+            "usage": {
+              "llm_calls": 2,
+              "input_tokens": 2708,
+              "output_tokens": 222
+            }
+          },
+          "sources": [
+            {
+              "id": "E8839",
+              "title": "Spectacle d'improvisation théâtrale",
+              "city": "Versailles",
+              "venue": "Le Bateau - Maison de quartier Bernard de Jussieu",
+              "dates": "Samedi 12 décembre, 20h30",
+              "matching_intervals": [
+                [
+                  "2026-12-12",
+                  "2026-12-12"
+                ],
+                [
+                  "2026-12-12",
+                  "2026-12-12"
+                ]
+              ],
+              "score": 0.6797620058059692
+            },
+            {
+              "id": "E9254",
+              "title": "Spectacle d'improvisation théâtrale",
+              "city": "Versailles",
+              "venue": "Le Bateau - Maison de quartier Bernard de Jussieu",
+              "dates": "Samedi 19 décembre, 20h30",
+              "matching_intervals": [
+                [
+                  "2026-12-19",
+                  "2026-12-19"
+                ],
+                [
+                  "2026-12-19",
+                  "2026-12-19"
+                ]
+              ],
+              "score": 0.67952960729599
+            }
+          ],
+          "retrieved": [
+            {
+              "id": "E10335",
+              "title": "D'jal, Nouveau specatcle en rôdage",
+              "city": "Versailles",
+              "venue": "Royale Factory",
+              "dates": "11 - 13 février 2027",
+              "matching_intervals": [
+                [
+                  "2027-02-11",
+                  "2027-02-11"
+                ],
+                [
+                  "2027-02-13",
+                  "2027-02-13"
+                ]
+              ],
+              "score": 0.6982688903808594
+            },
+            {
+              "id": "E10620",
+              "title": "Le fantastique fait son cinéma",
+              "city": "Versailles",
+              "venue": "Conservatoire à rayonnement régional de Versailles Grand Parc - Auditorium Claude Debussy",
+              "dates": "Mercredi 3 mars 2027, 19h00",
+              "matching_intervals": [
+                [
+                  "2027-03-03",
+                  "2027-03-03"
+                ],
+                [
+                  "2027-03-03",
+                  "2027-03-03"
+                ]
+              ],
+              "score": 0.6808267831802368
+            },
+            {
+              "id": "E8839",
+              "title": "Spectacle d'improvisation théâtrale",
+              "city": "Versailles",
+              "venue": "Le Bateau - Maison de quartier Bernard de Jussieu",
+              "dates": "Samedi 12 décembre, 20h30",
+              "matching_intervals": [
+                [
+                  "2026-12-12",
+                  "2026-12-12"
+                ],
+                [
+                  "2026-12-12",
+                  "2026-12-12"
+                ]
+              ],
+              "score": 0.6797620058059692
+            },
+            {
+              "id": "E9254",
+              "title": "Spectacle d'improvisation théâtrale",
+              "city": "Versailles",
+              "venue": "Le Bateau - Maison de quartier Bernard de Jussieu",
+              "dates": "Samedi 19 décembre, 20h30",
+              "matching_intervals": [
+                [
+                  "2026-12-19",
+                  "2026-12-19"
+                ],
+                [
+                  "2026-12-19",
+                  "2026-12-19"
+                ]
+              ],
+              "score": 0.67952960729599
+            },
+            {
+              "id": "E10124",
+              "title": "Spectacle d'improvisation théâtrale",
+              "city": "Versailles",
+              "venue": "Le Bateau - Maison de quartier Bernard de Jussieu",
+              "dates": "Samedi 30 janvier 2027, 20h30",
+              "matching_intervals": [
+                [
+                  "2027-01-30",
+                  "2027-01-30"
+                ],
+                [
+                  "2027-01-30",
+                  "2027-01-30"
+                ]
+              ],
+              "score": 0.6786637306213379
+            }
+          ],
+          "_source_texts": {
+            "E8839": "Titre de l'événement : spectacle dimprovisation theatrale 2416369\nDates : Samedi 12 décembre, 20h30\nLieu : Le Bateau - Maison de quartier Bernard de Jussieu, Versailles\nMots-clés : nan\nDescription : Le Be'Ding BeDingue Théâtre propose un spectacle où les comédiens alternent des saynètes d'improvisation à partir de thèmes proposés par le public, au fil de catégories définies par le maître de jeu.",
+            "E9254": "Titre de l'événement : spectacle dimprovisation theatrale 7072021\nDates : Samedi 19 décembre, 20h30\nLieu : Le Bateau - Maison de quartier Bernard de Jussieu, Versailles\nMots-clés : nan\nDescription : Le Be'Ding BeDingue Théâtre propose un spectacle où les comédiens alternent des saynètes d'improvisation à partir de thèmes proposés par le public, au fil de catégories définies par le maître de jeu."
+          }
+        }
+      ],
+      "checks": {
+        "action_ok": true,
+        "no_error": true,
+        "under_10s": true,
+        "sources_score": 1.0,
+        "auto_score": 1.0,
+        "success": true
+      },
+      "judge": {
+        "pertinence": 5,
+        "fidelite": 5,
+        "justification": "La réponse est pertinente car elle clarifie l'absence d'information sur le tarif dans la fiche, sans inventer ni supposer. Elle respecte strictement les données fournies."
+      }
+    }
+  ]
+}

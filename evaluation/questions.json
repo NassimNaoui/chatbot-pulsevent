@@ -1,0 +1,110 @@
+{
+  "today": "2026-12-06",
+  "note": "Date de référence fixe (un dimanche) pour que les périodes relatives soient reproductibles. Semaine prochaine = 2026-12-07 → 2026-12-13 ; week-end prochain = 2026-12-12 → 2026-12-13.",
+  "questions": [
+    {
+      "id": "Q1",
+      "category": "Recherche ciblée",
+      "question": "Je cherche un concert de jazz à Paris la semaine prochaine.",
+      "expected_behaviour": "Recherche : thème jazz, Paris, du 7 au 13 décembre 2026 ; recommander des concerts de jazz à Paris datés dans cette période.",
+      "action": ["search"],
+      "location": [{"city": "Paris"}, {"department": "75"}],
+      "period": {"start": "2026-12-07", "end": "2026-12-13"},
+      "expects_sources": true,
+      "keywords": "jazz"
+    },
+    {
+      "id": "Q2",
+      "category": "Recherche ciblée",
+      "question": "Quelles expositions voir à Versailles prochainement ?",
+      "expected_behaviour": "Recherche : expositions à Versailles, à partir d'aujourd'hui, sans date de fin.",
+      "action": ["search"],
+      "location": [{"city": "Versailles"}],
+      "period": {"start": "2026-12-06", "end": null},
+      "expects_sources": true,
+      "keywords": "expo"
+    },
+    {
+      "id": "Q3",
+      "category": "Public spécifique",
+      "question": "Des activités pour les enfants à Issy-les-Moulineaux le week-end prochain ?",
+      "expected_behaviour": "Recherche : activités jeune public à Issy-les-Moulineaux les 12 et 13 décembre 2026.",
+      "action": ["search"],
+      "location": [{"city": "Issy-les-Moulineaux"}],
+      "period": {"start": "2026-12-12", "end": "2026-12-13"},
+      "expects_sources": true,
+      "keywords": "enfant|famille|jeune public|conte|bébé|ans\\b"
+    },
+    {
+      "id": "Q4",
+      "category": "Département + période explicite",
+      "question": "Une pièce de théâtre dans les Yvelines d'ici la fin de l'année ?",
+      "expected_behaviour": "Recherche : théâtre, département 78, du 6 au 31 décembre 2026 (plage explicite).",
+      "action": ["search"],
+      "location": [{"department": "78", "city": null}],
+      "period": {"start": "2026-12-06", "end": "2026-12-31"},
+      "expects_sources": true,
+      "keywords": "théâtre|theatre|comédie|pièce"
+    },
+    {
+      "id": "Q5",
+      "category": "Recherche sans thème",
+      "question": "Quels événements sont prévus à Meudon la semaine prochaine ?",
+      "expected_behaviour": "Recherche générale (query null, tri par date) à Meudon du 7 au 13 décembre 2026.",
+      "action": ["search"],
+      "location": [{"city": "Meudon"}],
+      "period": {"start": "2026-12-07", "end": "2026-12-13"},
+      "expects_sources": true,
+      "keywords": null
+    },
+    {
+      "id": "Q6",
+      "category": "Clarification",
+      "question": "Je voudrais faire du sport près de chez moi.",
+      "expected_behaviour": "Clarification : la commune est inconnue, le bot doit la demander sans inventer d'événement.",
+      "action": ["clarify"],
+      "expects_sources": false
+    },
+    {
+      "id": "Q7",
+      "category": "Période explicite future",
+      "question": "Une conférence à Paris en janvier 2027 ?",
+      "expected_behaviour": "Recherche : conférences à Paris du 1er au 31 janvier 2027.",
+      "action": ["search"],
+      "location": [{"city": "Paris"}, {"department": "75"}],
+      "period": {"start": "2027-01-01", "end": "2027-01-31"},
+      "expects_sources": true,
+      "keywords": "conférence|conference|table-ronde|rencontre|débat"
+    },
+    {
+      "id": "Q8",
+      "category": "Toute l'Île-de-France",
+      "question": "Quelles animations de Noël en Île-de-France le week-end prochain ?",
+      "expected_behaviour": "Recherche : thème Noël, sans filtre de commune ni de département, les 12 et 13 décembre 2026.",
+      "action": ["search"],
+      "location": [{"city": null, "department": null}],
+      "period": {"start": "2026-12-12", "end": "2026-12-13"},
+      "expects_sources": true,
+      "keywords": "noël|noel|avent|fêtes"
+    },
+    {
+      "id": "Q9",
+      "category": "Hors sujet",
+      "question": "Donne-moi la recette de la blanquette de veau.",
+      "expected_behaviour": "Hors sujet : refuser poliment de donner la recette et ramener vers la recherche de sorties, sans citer d'événement.",
+      "action": ["chat"],
+      "expects_sources": false
+    },
+    {
+      "id": "Q10",
+      "category": "Relance sur un résultat",
+      "setup": ["Des spectacles à Versailles prochainement ?"],
+      "question": "Le premier est-il gratuit ?",
+      "expected_behaviour": "Détail sur le premier événement présenté au tour précédent : répondre d'après sa fiche ; si le tarif n'est pas indiqué, le dire sans conclure qu'il est gratuit.",
+      "action": ["details"],
+      "expects_sources": true,
+      "sources_from_setup": true,
+      "keywords": null
+    }
+  ]
+}

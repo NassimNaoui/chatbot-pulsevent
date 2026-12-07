@@ -1,16 +1,17 @@
 [project]
 name = "chatbot-pulsevent"
 version = "0.1.0"
-description = "Add your description here"
+description = "Chatbot RAG des événements OpenAgenda en Île-de-France (LangChain, Mistral, FAISS)"
 readme = "README.md"
 authors = [
     { name = "Nassanalytics", email = "nassim.naoui@gmail.com" }
 ]
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 dependencies = [
     "faiss-cpu>=1.13.0",
     "httpx>=0.28.1",
-    "mistralai>=1.10.0",
+    "langchain-core>=0.3.86",
+    "langchain-mistralai>=0.2.12",
     "numpy>=2.0.2",
     "pandas>=2.3.3",
     "pathlib>=1.0.1",

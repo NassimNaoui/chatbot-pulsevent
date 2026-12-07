@@ -16,12 +16,14 @@ from zoneinfo import ZoneInfo
 import httpx
 from dotenv import load_dotenv
 
+from . import explorer
 from .rag import (
     DEFAULT_MODEL,
     PLANNER_HISTORY,
     RAG,
     MistralAPI,
     ModelResponseError,
+    UsageTracker,
 )
 from .vectorstore import VectorStore, normalize
 
@@ -37,6 +39,8 @@ class Answer:
     status: str
     filters: dict
     diagnostics: dict = field(default_factory=dict)
+    # Toutes les fiches candidates transmises au modèle (citées ou non), avec leur score.
+    retrieved: list = field(default_factory=list)
 
 
 def resolve_period(period, today):
@@ -160,7 +164,7 @@ class Orchestrator:
         started = time.perf_counter()
         try:
             await asyncio.wait_for(self.lock.acquire(), timeout=self.budget)
-        except asyncio.TimeoutError:
+        except TimeoutError:
             return Answer('Je termine encore ta demande précédente. Réessaie dans un instant.', [],
                           round((time.perf_counter() - started) * 1000, 1), 'busy', {})
         try:
@@ -170,17 +174,27 @@ class Orchestrator:
 
     async def _ask(self, question, city, start, end, started):
         hits, filters, status = [], {}, 'ok'
-        diagnostics = {'stage': 'input'}
+        usage = UsageTracker()
+        callbacks = [usage]
+        diagnostics = {'stage': 'input', 'model': getattr(self.rag.api, 'model', None),
+                       'min_score': self.rag.min_score, 'timings_ms': {}}
         source_output = []
         def result(text):
             self._remember(question, text)
+            diagnostics['usage'] = usage.as_dict()
             return Answer(text, source_output, round((time.perf_counter()-started)*1000, 1),
-                          status, json_filters(filters), diagnostics)
+                          status, json_filters(filters), diagnostics, list(hits))
         async def within_budget(call):
             remaining = self.budget - (time.perf_counter() - started)
             if remaining <= 0:
-                raise asyncio.TimeoutError()
-            return await asyncio.wait_for(call(), timeout=remaining)
+                raise TimeoutError()
+            stage_started = time.perf_counter()
+            try:
+                return await asyncio.wait_for(call(), timeout=remaining)
+            finally:
+                timings = diagnostics['timings_ms']
+                timings[diagnostics['stage']] = round(
+                    timings.get(diagnostics['stage'], 0) + (time.perf_counter() - stage_started) * 1000, 1)
         if not isinstance(question, str) or not 1 <= len(question.strip()) <= 2000:
             return Answer('Pose une question de 1 à 2 000 caractères.', [], 0, 'invalid_input', {})
         question = question.strip()
@@ -202,8 +216,10 @@ class Orchestrator:
                 planner_state['time'] = {'mode': 'range', 'start': start.isoformat() if start else None,
                                          'end': end.isoformat() if end else None}
             plan = await within_budget(lambda: self.rag.interpret(
-                question, today.isoformat(), self.history, planner_state, self.last_hits))
+                question, today.isoformat(), self.history, planner_state, self.last_hits,
+                callbacks=callbacks))
             diagnostics['action'] = plan.action
+            diagnostics['plan'] = asdict(plan)
             if plan.action == 'chat':
                 status = 'chat'
                 return result(plan.answer)
@@ -253,7 +269,8 @@ class Orchestrator:
                     hits = candidates[:5]
                     diagnostics['retrieval_mode'] = 'calendar'
                 else:
-                    hits = await within_budget(lambda: self.rag.retrieve(plan.query, **filters))
+                    hits = await within_budget(lambda: self.rag.retrieve(
+                        plan.query, callbacks=callbacks, **filters))
                     hits = self._verified_hits(hits, filters)
                     diagnostics['retrieval_mode'] = 'semantic'
                 diagnostics['candidate_ids'] = [d['id'] for d in hits]
@@ -262,15 +279,18 @@ class Orchestrator:
                     return result('Je n’ai pas trouvé de sortie correspondant assez bien à ta recherche dans mon catalogue. Tu préfères élargir le thème ou la zone ?')
             diagnostics['stage'] = 'generation'
             text, kind, source_output = await within_budget(lambda: self.rag.answer(
-                question, hits, today.isoformat(), self.history, json_filters(filters)))
+                question, hits, today.isoformat(), self.history, json_filters(filters),
+                callbacks=callbacks))
             diagnostics['kind'] = kind
+            if kind == 'recommendations' and len(source_output) > 3:
+                diagnostics['warning'] = f'too_many_recommendations ({len(source_output)})'
             # Respecter l'ordre de la réponse pour « le deuxième », pas l'ordre FAISS.
             self.last_hits = source_output
             if kind in ('clarification', 'no_match'):
                 status = kind
             diagnostics['stage'] = 'complete'
             return result(text)
-        except (asyncio.TimeoutError, httpx.TimeoutException):
+        except (TimeoutError, httpx.TimeoutException):
             status = 'timeout'
             reason = 'Je n’ai pas pu terminer ma réponse à temps.'
         except httpx.HTTPStatusError as exc:
@@ -299,19 +319,47 @@ async def run(args):
     store = VectorStore.load(args.index_dir)
     api = MistralAPI(os.getenv('MISTRAL_API_KEY'), os.getenv('MISTRAL_MODEL', DEFAULT_MODEL))
     bot = Orchestrator(store, api, min_score=args.min_score)
+    debug, last = args.debug, None
+    if args.command == 'chat' and not args.json:
+        print('Pulsevent — /aide pour les commandes (sources, debug).')
     try:
         while True:
             question = args.question if args.command == 'ask' else input('\nToi (exit pour quitter) > ')
             if question.lower() in ('exit', 'quit'):
                 break
+            command, _, argument = question.strip().partition(' ')
+            if command in ('/aide', '/help'):
+                print(explorer.HELP)
+                continue
+            if command == '/debug':
+                debug = not debug
+                print(f'Mode debug {"activé" if debug else "désactivé"}.')
+                continue
+            if command in ('/sources', '/source'):
+                if last is None:
+                    print('Pose d’abord une question.')
+                elif command == '/sources' or not argument:
+                    print(explorer.format_candidates(last))
+                elif (document := explorer.find(last, argument)) is None:
+                    print(f'Fiche « {argument} » introuvable : /sources liste les fiches disponibles.')
+                else:
+                    cited = document['id'] in {d['id'] for d in last.sources}
+                    print(explorer.format_document(document, cited))
+                continue
             answer = await bot.ask(question, city=args.city, start=args.start, end=args.end)
+            last = answer
             if args.json:
                 print(json.dumps(asdict(answer), ensure_ascii=False, indent=2))
             else:
                 print(f'\n{answer.answer}')
-                if args.debug:
-                    print(f'[{answer.status} · {answer.elapsed_ms:.0f} ms]')
-                    print(json.dumps({'filters': answer.filters, **answer.diagnostics}, ensure_ascii=False))
+                if sources := explorer.format_sources(answer):
+                    print(f'\n{sources}')
+                if debug:
+                    print(f'\n{explorer.format_debug(answer)}')
+                    if args.command == 'ask':
+                        for document in explorer.candidates(answer):
+                            cited = document['id'] in {d['id'] for d in answer.sources}
+                            print(f'\n{explorer.format_document(document, cited)}')
             if args.command == 'ask':
                 break
     finally:

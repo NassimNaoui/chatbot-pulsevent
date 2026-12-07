@@ -1,5 +1,5 @@
 from src.chatbot_pulsevent.config import Config
-from mistralai import Mistral
+from src.chatbot_pulsevent.rag import mistral_embeddings
 from tqdm import tqdm
 import pandas as pd
 import pickle
@@ -12,7 +12,9 @@ class Transform:
         self.config = Config()
         
         self.api_key = self.config.MISTRAL_API_KEY
-        self.client = Mistral(api_key=self.api_key)
+        # LangChain : même modèle d'embeddings que pour les questions du chatbot.
+        # Les nouvelles tentatives sont gérées par la boucle de vectorisation.
+        self.embeddings = mistral_embeddings(self.api_key, timeout=120, max_retries=None)
 
     def read_file(self, json_file: dict) -> dict:
         with open(json_file, 'r', encoding='utf-8') as f:
@@ -111,11 +113,7 @@ class Transform:
             
             while not succes and essais < MAX_RETRIES:
                 try:
-                    reponse = self.client.embeddings.create(
-                        model="mistral-embed",
-                        inputs=batch
-                    )
-                    all_vectors.extend([element.embedding for element in reponse.data])
+                    all_vectors.extend(self.embeddings.embed_documents(batch))
                     succes = True
                     time.sleep(DELAY)
                     
